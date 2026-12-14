@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta name="robots" content="noindex, nofollow, noarchive">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Care Connect</title>
@@ -25,6 +24,8 @@
     --green-soft: #ECF6F1;
     --red: #C85A53;
     --red-soft: #FDF1F0;
+    --amber: #B86B28;
+    --amber-soft: #FDF3E7;
     --radius: 20px;
   }
 
@@ -70,7 +71,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.7s ease, visibility 0.7s ease;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
   }
   .splash.hide {
     opacity: 0;
@@ -145,6 +146,252 @@
   @keyframes emblemGlow {
     0%, 100% { transform: scale(1); box-shadow: 0 12px 30px rgba(169,142,99,0.28); }
     50% { transform: scale(1.03); box-shadow: 0 16px 40px rgba(169,142,99,0.48); }
+  }
+
+  /* ==================== TERMS ONBOARDING SCREEN ==================== */
+  .terms-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  .terms-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .terms-header {
+    padding: 36px 22px 18px;
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+  .terms-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-dark);
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  .terms-brand-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #D5BE97, #A88D62);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .terms-header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: var(--ink);
+  }
+  .terms-header p {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    line-height: 1.45;
+  }
+  .terms-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 18px 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .terms-all-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--gold-main);
+    border-radius: 18px;
+    padding: 16px 16px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(169, 142, 99, 0.1);
+  }
+  .terms-all-box input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--gold-main);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .terms-all-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .terms-all-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-top: 2px;
+  }
+  .terms-list-card {
+    background: var(--surface);
+    border: 1px solid var(--silver-200);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+  .term-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--silver-100);
+  }
+  .term-row:last-child {
+    border-bottom: none;
+  }
+  .term-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .term-left input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--gold-main);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .term-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .term-tag.req {
+    background: var(--gold-soft);
+    color: var(--gold-dark);
+  }
+  .term-tag.opt {
+    background: var(--silver-100);
+    color: var(--ink-sub);
+  }
+  .term-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .term-view-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-light);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 4px 6px 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .term-view-btn:active {
+    color: var(--gold-dark);
+  }
+  .terms-footer {
+    padding: 12px 18px 22px;
+    background: var(--bg);
+    border-top: 1px solid var(--silver-200);
+    flex-shrink: 0;
+  }
+
+  /* Terms Detail Bottom Sheet */
+  .sheet-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 24, 21, 0.62);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 96;
+  }
+  .sheet-overlay.show {
+    display: flex;
+  }
+  .sheet-box {
+    width: 100%;
+    max-height: 82%;
+    background: var(--surface);
+    border-radius: 26px 26px 0 0;
+    padding: 12px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -16px 44px rgba(0,0,0,0.25);
+    animation: sheetUp 0.24s ease;
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--silver-300);
+    margin: 0 auto 14px;
+    flex-shrink: 0;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--silver-200);
+    flex-shrink: 0;
+  }
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .sheet-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-light);
+    margin-top: 3px;
+  }
+  .sheet-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 2px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+    -webkit-overflow-scrolling: touch;
+  }
+  .sheet-body h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 14px 0 5px;
+  }
+  .sheet-body h4:first-child {
+    margin-top: 0;
+  }
+  .sheet-body p, .sheet-body li {
+    margin-bottom: 6px;
+  }
+  .sheet-body ul {
+    padding-left: 16px;
   }
 
   /* ==================== HEADER ==================== */
@@ -223,7 +470,7 @@
   /* ==================== MAP AREA ==================== */
   .map-wrap {
     position: relative;
-    height: 225px;
+    height: 215px;
     background: #EAE8E1;
     border-bottom: 1px solid var(--silver-200);
     overflow: hidden;
@@ -235,7 +482,7 @@
     background: rgba(255,255,255,0.95);
     padding: 7px 12px;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     color: var(--ink);
     box-shadow: 0 3px 10px rgba(0,0,0,0.08);
@@ -310,7 +557,7 @@
     box-shadow: 0 2px 10px rgba(35,33,30,0.03);
   }
 
-  /* Route Inputs */
+  /* Route Inputs & Distance/Surcharge Bar */
   .route-item {
     display: flex;
     align-items: center;
@@ -331,16 +578,48 @@
   }
   .r-start { background: var(--gold-soft); color: var(--gold-dark); }
   .r-end { background: var(--silver-100); color: var(--ink); }
-  .r-select {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-size: 16px;
-    font-weight: 700;
+
+  .route-metrics {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: var(--surface-soft);
+    border: 1px solid var(--silver-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rm-dist {
+    font-size: 13.5px;
+    font-weight: 800;
     color: var(--ink);
-    font-family: inherit;
-    outline: none;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .rm-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-top: 2px;
+  }
+  .surcharge-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 9px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+  .surcharge-pill.active {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid rgba(184, 107, 40, 0.25);
+  }
+  .surcharge-pill.normal {
+    background: var(--green-soft);
+    color: var(--green);
   }
 
   /* Ambulance List */
@@ -404,6 +683,13 @@
     margin-top: 4px;
     font-weight: 600;
   }
+  .amb-fare-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    margin-top: 4px;
+  }
   .amb-right {
     text-align: right;
     flex-shrink: 0;
@@ -420,7 +706,7 @@
     margin-top: 3px;
   }
 
-  /* Care Manager Horizontal/Grid Cards */
+  /* Care Manager Cards */
   .mgr-card {
     background: var(--surface);
     border: 1.5px solid var(--silver-200);
@@ -494,10 +780,14 @@
   .total-row {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--ink-sub);
     font-weight: 600;
     margin-bottom: 6px;
+  }
+  .total-row.surcharge {
+    color: var(--amber);
+    font-weight: 700;
   }
   .total-final {
     display: flex;
@@ -513,6 +803,12 @@
     font-size: 21px;
     color: var(--gold-dark);
   }
+  .legal-fare-note {
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.45;
+    margin-top: 8px;
+  }
 
   /* Buttons */
   .btn-gold {
@@ -526,6 +822,7 @@
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(154, 127, 84, 0.28);
+    transition: opacity 0.2s, background 0.2s;
   }
   .btn-gold:active { transform: scale(0.99); }
   .btn-silver {
@@ -575,6 +872,269 @@
   .step-lbl { font-size: 12px; font-weight: 700; color: var(--ink-sub); }
   .step.active .step-lbl, .step.done .step-lbl { color: var(--ink); }
 
+  
+  /* Vital Standby & Live States */
+  .vital-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .vital-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 99px;
+  }
+  .vital-badge.wait {
+    background: var(--silver-100);
+    color: var(--ink-sub);
+  }
+  .vital-badge.live {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .vital-badge.done {
+    background: var(--gold-soft);
+    color: var(--gold-dark);
+  }
+  .vital-standby-box {
+    background: var(--surface-soft);
+    border: 1.5px dashed var(--silver-300);
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .vital-standby-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  .vital-standby-desc {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    line-height: 1.5;
+  }
+  .mode-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  
+  /* ==================== CCTV PATIENT CABIN MONITORING ==================== */
+  .cctv-panel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--silver-200);
+  }
+  .cctv-opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cctv-opt-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cctv-opt-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-top: 2px;
+  }
+  .switch-toggle {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .switch-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .switch-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--silver-300);
+    border-radius: 99px;
+    transition: background 0.22s;
+  }
+  .switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.22s;
+  }
+  .switch-toggle input:checked + .switch-slider {
+    background: var(--gold-main);
+  }
+  .switch-toggle input:checked + .switch-slider::before {
+    transform: translateX(20px);
+  }
+
+  .cctv-viewport {
+    position: relative;
+    margin-top: 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1B1E23;
+    border: 1.5px solid #2E333B;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.45);
+  }
+  .cctv-viewport.ir-mode svg {
+    filter: grayscale(100%) contrast(1.12) brightness(0.95);
+  }
+  .cctv-hud-top {
+    position: absolute;
+    top: 9px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .cctv-rec-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(18, 20, 24, 0.76);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 7px;
+    letter-spacing: 0.3px;
+  }
+  .rec-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #EF4444;
+    animation: recBlink 1.2s infinite;
+  }
+  @keyframes recBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .cctv-ts {
+    background: rgba(18, 20, 24, 0.72);
+    color: #E5E7EB;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .cctv-hud-bot {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 4;
+  }
+  .cctv-cam-label {
+    background: rgba(18, 20, 24, 0.74);
+    color: #F3F4F6;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .cctv-zoom-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(24, 26, 31, 0.82);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .cctv-zoom-btn:active {
+    background: var(--gold-main);
+  }
+  .cctv-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .cctv-angle-group {
+    display: flex;
+    gap: 5px;
+  }
+  .cctv-chip-btn {
+    border: 1px solid var(--silver-200);
+    background: var(--surface-soft);
+    color: var(--ink-sub);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .cctv-chip-btn.active {
+    background: var(--gold-soft);
+    border-color: var(--gold-main);
+    color: var(--gold-dark);
+  }
+  .cctv-off-box {
+    margin-top: 10px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--silver-300);
+    border-radius: 13px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    line-height: 1.45;
+  }
+  @keyframes chestBreathe {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2.2px); }
+  }
+  .patient-breathe {
+    animation: chestBreathe 3.4s ease-in-out infinite;
+  }
+  @keyframes ecgSlide {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .ecg-wave {
+    stroke-dasharray: 60;
+    animation: ecgSlide 1.8s linear infinite;
+  }
+
   /* Vitals */
   .vitals {
     display: grid;
@@ -591,7 +1151,7 @@
   .v-lbl { font-size: 12px; color: var(--ink-sub); font-weight: 700; }
   .v-val { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 4px; }
 
-  /* Form inputs (Partner / Caregiver Join) */
+  /* Form inputs */
   .field { margin-bottom: 12px; }
   .field label {
     display: block;
@@ -716,7 +1276,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s;
-    z-index: 95;
+    z-index: 99;
   }
   .toast.show { opacity: 1; }
 
@@ -739,33 +1299,12 @@
     padding-top: 12px;
     border-top: 1px solid var(--silver-100);
   }
-  .meet-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--surface-soft);
-    border: 1px solid var(--silver-200);
-    border-radius: 12px;
-    padding: 9px 12px;
-  }
   .meet-lbl {
     font-size: 12px;
     font-weight: 800;
     color: var(--gold-dark);
     white-space: nowrap;
     flex-shrink: 0;
-  }
-  .meet-select {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink);
-    font-family: inherit;
-    outline: none;
-    cursor: pointer;
-    min-width: 0;
   }
   .hub-pills {
     display: flex;
@@ -804,8 +1343,7 @@
     color: var(--ink);
   }
 
-
-  /* Call Type Segmented Switch (바로 호출 vs 사전 예약) */
+  /* Call Type Segmented Switch */
   .service-switch {
     display: flex;
     background: var(--surface);
@@ -898,6 +1436,33 @@
     border-radius: 9px;
     cursor: pointer;
     flex-shrink: 0;
+  }
+
+  /* Quick Hospital Presets in Address Modal */
+  .preset-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .preset-chips::-webkit-scrollbar { display: none; }
+  .preset-chip {
+    border: 1px solid var(--gold-muted);
+    background: var(--gold-soft);
+    color: var(--gold-dark);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .preset-chip:active {
+    background: var(--gold-main);
+    color: #fff;
   }
 
   /* Address Search Modal Results */
@@ -1008,7 +1573,6 @@
     margin-bottom: 4px;
   }
 
-
   /* ==================== SERVICE SELECTION SCREEN ==================== */
   .select-hero {
     padding: 24px 18px 8px;
@@ -1096,7 +1660,7 @@
     flex-shrink: 0;
   }
 
-  /* Selected Package Strip at top of Call screen */
+  /* Selected Package Strip */
   .pkg-strip {
     display: flex;
     align-items: center;
@@ -1110,18 +1674,6 @@
     font-weight: 800;
     color: var(--gold-dark);
   }
-  .pkg-change-btn {
-    border: 1px solid var(--gold-muted);
-    background: #FFFFFF;
-    color: var(--gold-dark);
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-
-
   .back-btn {
     display: inline-flex;
     align-items: center;
@@ -1150,7 +1702,6 @@
   .home-pill-btn:active {
     background: var(--gold-soft);
   }
-
 
   /* ==================== REVIEW LIST INSIDE DETAIL MODAL ==================== */
   .modal-detail {
@@ -1237,9 +1788,8 @@
     color: var(--ink);
     font-weight: 500;
   }
-
 </style>
-<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 </head>
 <body>
 
@@ -1254,6 +1804,101 @@
     <div class="splash-sub">안전한 이송과 따뜻한 동행</div>
   </div>
 
+  <!-- ==================== TERMS AGREEMENT SCREEN (RIGHT AFTER SPLASH) ==================== -->
+  <div class="terms-screen" id="termsScreen">
+    <div class="terms-header">
+      <div class="terms-brand"><span class="terms-brand-dot">+</span> CARE CONNECT</div>
+      <h1>약관 동의</h1>
+      <p>안전한 구급차 이송 및 병원 동행 서비스 이용을 위해 아래 약관에 동의해 주세요.</p>
+    </div>
+
+    <div class="terms-scroll">
+      <label class="terms-all-box" for="chkAllTerms">
+        <input type="checkbox" id="chkAllTerms" onchange="toggleAllTerms(this.checked)">
+        <div>
+          <div class="terms-all-title">약관 전체 동의하기</div>
+          <div class="terms-all-sub">필수 약관 및 선택 약관(마케팅 수신)에 모두 동의합니다.</div>
+        </div>
+      </label>
+
+      <div class="terms-list-card">
+        <div class="term-row">
+          <label class="term-left" for="chk-service">
+            <input type="checkbox" class="term-chk req-term" id="chk-service" onchange="syncTermsState()">
+            <span class="term-tag req">필수</span>
+            <span class="term-label">서비스 이용약관</span>
+          </label>
+          <button type="button" class="term-view-btn" onclick="openTermDetail('service')">보기 ›</button>
+        </div>
+
+        <div class="term-row">
+          <label class="term-left" for="chk-privacy">
+            <input type="checkbox" class="term-chk req-term" id="chk-privacy" onchange="syncTermsState()">
+            <span class="term-tag req">필수</span>
+            <span class="term-label">개인정보 수집·이용 및 처리방침 (민감정보 포함)</span>
+          </label>
+          <button type="button" class="term-view-btn" onclick="openTermDetail('privacy')">보기 ›</button>
+        </div>
+
+        <div class="term-row">
+          <label class="term-left" for="chk-location">
+            <input type="checkbox" class="term-chk req-term" id="chk-location" onchange="syncTermsState()">
+            <span class="term-tag req">필수</span>
+            <span class="term-label">위치기반서비스 이용약관</span>
+          </label>
+          <button type="button" class="term-view-btn" onclick="openTermDetail('location')">보기 ›</button>
+        </div>
+
+        <div class="term-row">
+          <label class="term-left" for="chk-policy">
+            <input type="checkbox" class="term-chk req-term" id="chk-policy" onchange="syncTermsState()">
+            <span class="term-tag req">필수</span>
+            <span class="term-label">서비스 운영정책</span>
+          </label>
+          <button type="button" class="term-view-btn" onclick="openTermDetail('policy')">보기 ›</button>
+        </div>
+
+        <div class="term-row">
+          <label class="term-left" for="chk-age">
+            <input type="checkbox" class="term-chk req-term" id="chk-age" onchange="syncTermsState()">
+            <span class="term-tag req">필수</span>
+            <span class="term-label">만 14세 이상입니다</span>
+          </label>
+          <button type="button" class="term-view-btn" onclick="openTermDetail('age')">보기 ›</button>
+        </div>
+
+        <div class="term-row">
+          <label class="term-left" for="chk-marketing">
+            <input type="checkbox" class="term-chk opt-term" id="chk-marketing" onchange="syncTermsState()">
+            <span class="term-tag opt">선택</span>
+            <span class="term-label">마케팅 정보 수신 동의</span>
+          </label>
+          <button type="button" class="term-view-btn" onclick="openTermDetail('marketing')">보기 ›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="terms-footer">
+      <button type="button" class="btn-gold" id="btnTermsNext" disabled onclick="completeTerms()">필수 약관에 동의해 주세요</button>
+    </div>
+  </div>
+
+  <!-- ==================== TERMS DETAIL BOTTOM SHEET ==================== -->
+  <div class="sheet-overlay" id="termsDetailModal" onclick="if(event.target===this) closeTermDetail()">
+    <div class="sheet-box">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="termDetailTitle">서비스 이용약관</div>
+          <div class="sheet-meta">Care Connect · 시행일 2026.12.14</div>
+        </div>
+        <button type="button" class="back-btn" style="font-size:18px; padding:2px 6px;" onclick="closeTermDetail()">✕</button>
+      </div>
+      <div class="sheet-body" id="termDetailBody"></div>
+      <button type="button" class="btn-gold" style="padding:14px; font-size:15.5px; margin-top:8px;" onclick="agreeCurrentTermAndClose()">내용 확인 및 동의하기</button>
+    </div>
+  </div>
+
   <!-- ==================== HEADER ==================== -->
   <header class="header">
     <div class="header-row">
@@ -1263,7 +1908,7 @@
       </div>
       <div class="mode-tabs">
         <button class="mode-btn active" id="m-user" onclick="setMode('user')">보호자</button>
-        <button class="mode-btn" id="m-amb" onclick="setMode('amb')">구급차</button>
+        <button class="mode-btn" id="m-amb" onclick="setMode('amb')">구급차<span class="mode-dot" id="ambNotifDot" style="display:none;"></span></button>
         <button class="mode-btn" id="m-care" onclick="setMode('care')">동행사</button>
       </div>
     </div>
@@ -1272,7 +1917,7 @@
   <!-- ==================== MAIN BODY ==================== -->
   <main class="body" id="appBody">
 
-    <!-- ===== SCREEN 0: SERVICE SELECTION (IMMEDIATELY AFTER SPLASH) ===== -->
+    <!-- ===== SCREEN 0: SERVICE SELECTION ===== -->
     <section id="s-select" class="screen active">
       <div class="select-hero">
         <h2>어떤 도움이 필요하신가요?</h2>
@@ -1318,6 +1963,10 @@
           </div>
           <button class="btn-silver" style="margin-top:10px; border-color:var(--gold-muted); color:var(--gold-dark); padding:11px;" onclick="openGovCare()">원클릭 신청 바로가기 →</button>
         </div>
+
+        <div style="text-align:center; margin-top:14px;">
+          <button type="button" class="back-btn" style="font-size:12px; color:var(--ink-light); font-weight:600;" onclick="reopenTermsScreen()">이용약관 및 개인정보처리방침 다시보기</button>
+        </div>
       </div>
     </section>
 
@@ -1332,18 +1981,16 @@
         <button class="srv-tab" id="srv-resv" onclick="setServiceType('resv')">사전 예약</button>
       </div>
       <div class="map-wrap" id="callMapWrap">
-        <svg viewBox="0 0 400 225" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="225" fill="#ECEAE2"/>
-          <path d="M0 165 Q140 150 260 175 T400 155" stroke="#DDD9CE" stroke-width="20" fill="none"/>
-          <path d="M75 0 L95 225 M200 0 L190 225 M315 0 L335 225" stroke="#FFFFFF" stroke-width="9" fill="none"/>
-          <path d="M0 78 L400 92 M0 148 L400 132" stroke="#FFFFFF" stroke-width="8" fill="none"/>
-          <!-- Bundang CHA Hospital Circle -->
-          <circle cx="200" cy="112" r="46" fill="rgba(169,142,99,0.12)" stroke="rgba(169,142,99,0.35)" stroke-dasharray="5 4"/>
-          <circle cx="200" cy="112" r="9" fill="#A98E63" stroke="#fff" stroke-width="3"/>
+        <svg viewBox="0 0 400 215" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="215" fill="#ECEAE2"/>
+          <path d="M0 158 Q140 144 260 168 T400 148" stroke="#DDD9CE" stroke-width="20" fill="none"/>
+          <path d="M75 0 L95 215 M200 0 L190 215 M315 0 L335 215" stroke="#FFFFFF" stroke-width="9" fill="none"/>
+          <path d="M0 74 L400 88 M0 142 L400 126" stroke="#FFFFFF" stroke-width="8" fill="none"/>
+          <circle cx="200" cy="108" r="46" fill="rgba(169,142,99,0.12)" stroke="rgba(169,142,99,0.35)" stroke-dasharray="5 4"/>
+          <circle cx="200" cy="108" r="9" fill="#A98E63" stroke="#fff" stroke-width="3"/>
         </svg>
         <div class="map-loc-pill"><span class="loc-dot"></span>성남시 분당구 야탑동 · 분당차병원 인근</div>
 
-        <!-- 5 Ambulances on Map -->
         <button class="map-pin selected" id="pin-0" style="top:34%; left:30%;" onclick="selectAmb(0)">특수 · 4분</button>
         <button class="map-pin" id="pin-1" style="top:30%; left:72%;" onclick="selectAmb(1)">특수 · 6분</button>
         <button class="map-pin" id="pin-2" style="top:72%; left:24%;" onclick="selectAmb(2)">특수 · 7분</button>
@@ -1358,12 +2005,7 @@
             <div style="font-size:16px; font-weight:800; color:var(--ink);">예약 일시 설정</div>
             <span style="font-size:13px; font-weight:800; color:var(--gold-dark);" id="resvSummaryBadge">내일 · 09:30</span>
           </div>
-          <div class="date-pills" id="datePills">
-            <button class="date-pill" onclick="selectResvDate(this, '오늘 (12/10)')">오늘<span>12/10</span></button>
-            <button class="date-pill active" onclick="selectResvDate(this, '내일 (12/11)')">내일<span>12/11</span></button>
-            <button class="date-pill" onclick="selectResvDate(this, '모레 (12/12)')">모레<span>12/12</span></button>
-            <button class="date-pill" onclick="selectResvDate(this, '12/14 (월)')">월요일<span>12/14</span></button>
-          </div>
+          <div class="date-pills" id="datePills"></div>
           <div class="addr-row" id="resvAmbTimeRow" style="margin-top:10px; background:#FFFFFF;" onclick="openTimePicker('resv')">
             <span class="meet-lbl">구급차 출발</span>
             <span class="addr-val" id="resvTimeDisplay">09:30</span>
@@ -1375,7 +2017,7 @@
           <div class="route-item" style="cursor:pointer;" onclick="openAddrSearch('start')">
             <span class="r-tag r-start">출발</span>
             <div style="flex:1; min-width:0;">
-              <div style="font-size:11px; font-weight:800; color:var(--gold-dark); margin-bottom:2px;">기준 위치 세팅 (분당차병원)</div>
+              <div style="font-size:11px; font-weight:800; color:var(--gold-dark); margin-bottom:2px;">출발지 (터치하여 변경)</div>
               <div class="addr-val" id="startLocDisplay" style="font-size:15px;">분당차병원 (성남시 분당구 야탑로 59)</div>
             </div>
             <button class="addr-btn" type="button">변경</button>
@@ -1383,16 +2025,25 @@
           <div class="route-item" style="cursor:pointer;" onclick="openAddrSearch('end')">
             <span class="r-tag r-end">도착</span>
             <div style="flex:1; min-width:0;">
-              <div style="font-size:11px; font-weight:700; color:var(--ink-sub); margin-bottom:2px;">도착지 (터치하여 실시간 주소검색)</div>
+              <div style="font-size:11px; font-weight:700; color:var(--ink-sub); margin-bottom:2px;">도착지 · 전원 병원 (일산백병원 등 검색 가능)</div>
               <div class="addr-val" id="endLocDisplay" style="font-size:15px;">분당서울대학교병원 (구미로173번길 82)</div>
             </div>
             <button class="addr-btn" type="button" style="background:var(--gold-main); color:#fff;">주소검색</button>
+          </div>
+
+          <!-- 실시간 거리 · 할증 표시 바 -->
+          <div class="route-metrics">
+            <div>
+              <div class="rm-dist" id="routeDistText">예상 이송거리 7.2 km · 약 18분</div>
+              <div class="rm-sub" id="routeRuleText">기본 10km 이내 구간 (10km 초과 시 2,300원/km)</div>
+            </div>
+            <span class="surcharge-pill active" id="surchargeStatusPill">야간할증 +20%</span>
           </div>
         </div>
 
         <div class="sec-head" id="ambSectionHead">
           <div class="sec-title">주변 구급차</div>
-          <div class="sec-sub">5대 대기 중</div>
+          <div class="sec-sub">5대 대기 중 · 거리·할증 자동반영</div>
         </div>
         <div id="ambList"></div>
 
@@ -1415,7 +2066,7 @@
           <div class="meet-grid">
             <div class="addr-row" onclick="openAddrSearch('meet')">
               <span class="meet-lbl">합류 장소</span>
-              <span class="addr-val" id="meetPlaceDisplay">분당차병원 본관 1층 로비</span>
+              <span class="addr-val" id="meetPlaceDisplay">분당서울대학교병원 본관 1층 로비</span>
               <button class="addr-btn" type="button">주소검색</button>
             </div>
             <div class="addr-row" onclick="openTimePicker('meet')">
@@ -1428,9 +2079,17 @@
         </div>
 
         <div class="total-box">
-          <div class="total-row" id="sumAmbRow">
-            <span>구급차 법정운임</span>
-            <span id="sumAmb">95,500원</span>
+          <div class="total-row" id="sumAmbBaseRow">
+            <span id="sumAmbBaseLbl">구급차 기본운임 (10km 이내)</span>
+            <span id="sumAmbBase">95,500원</span>
+          </div>
+          <div class="total-row" id="sumAmbExtraRow" style="display:none;">
+            <span id="sumAmbExtraLbl">거리 추가요금 (초과 0km × 2,300원)</span>
+            <span id="sumAmbExtra">0원</span>
+          </div>
+          <div class="total-row surcharge" id="sumAmbSurchargeRow" style="display:none;">
+            <span id="sumAmbSurchargeLbl">야간·휴일 할증 (+20%)</span>
+            <span id="sumAmbSurcharge">+0원</span>
           </div>
           <div class="total-row" id="sumCareRow">
             <span id="sumCareLbl">원내 동행 (4시간)</span>
@@ -1439,6 +2098,9 @@
           <div class="total-final">
             <span>총 예상 비용</span>
             <strong id="sumTotal">186,500원</strong>
+          </div>
+          <div class="legal-fare-note" id="legalFareNote">
+            ※ 「응급의료법 시행규칙」 기준 예상 법정운임 (실제 환자 탑승 주행거리 및 병원 도착 30분 초과 대기 시 10분당 6,000원 별도 정산)
           </div>
         </div>
 
@@ -1461,7 +2123,7 @@
       </div>
     </section>
 
-    <!-- ===== USER SCREEN 2: CARE MANAGERS (7 KOREAN PROFILES) ===== -->
+    <!-- ===== USER SCREEN 2: CARE MANAGERS ===== -->
     <section id="s-managers" class="screen">
       <div class="pkg-strip">
         <button class="back-btn" onclick="goBack()">‹ 뒤로가기</button>
@@ -1492,7 +2154,6 @@
           </div>
           <button class="btn-silver" style="margin-top:12px; border-color:var(--gold-muted); color:var(--gold-dark);" onclick="openGovCare()">원클릭 신청 바로가기 →</button>
         </div>
-
       </div>
     </section>
 
@@ -1532,14 +2193,7 @@
         <div class="card" id="trackDriverCard"></div>
         <div class="card" id="trackMgrCard"></div>
 
-        <div class="card" id="vitalCard">
-          <div style="font-size:15px; font-weight:800; margin-bottom:10px;">환자 상태 (AiR 연동)</div>
-          <div class="vitals">
-            <div class="v-box"><div class="v-lbl">혈압</div><div class="v-val">122/78</div></div>
-            <div class="v-box"><div class="v-lbl">산소포화도</div><div class="v-val">98%</div></div>
-            <div class="v-box"><div class="v-lbl">심박수</div><div class="v-val">74</div></div>
-          </div>
-        </div>
+        <div class="card" id="vitalCard"></div>
 
         <button class="btn-gold" onclick="openTab('receipt')">전자영수증 확인</button>
       </div>
@@ -1560,16 +2214,19 @@
           <div style="font-size:18px; font-weight:800; text-align:center; padding-bottom:12px; border-bottom:1px dashed var(--silver-300);">
             이송 · 동행 이용 영수증
           </div>
-          <div style="padding:12px 0; font-size:15px; line-height:2;">
+          <div style="padding:12px 0; font-size:14.5px; line-height:2;">
             <div style="display:flex; justify-content:space-between;"><span style="color:var(--ink-sub);">선택서비스</span><b id="rPkgName">구급차 + 원내 동행</b></div>
             <div style="display:flex; justify-content:space-between;"><span style="color:var(--ink-sub);">이용유형</span><b id="rServiceType">바로 호출</b></div>
-            <div style="display:flex; justify-content:space-between;" id="rRouteRow"><span style="color:var(--ink-sub);">이용구간</span><b id="rRoute">야탑동 → 분당차병원</b></div>
+            <div style="display:flex; justify-content:space-between;" id="rRouteRow"><span style="color:var(--ink-sub);">이용구간</span><b id="rRoute" style="text-align:right; max-width:65%;">분당차병원 → 분당서울대학교병원</b></div>
+            <div style="display:flex; justify-content:space-between;" id="rDistRow"><span style="color:var(--ink-sub);">예상이송거리</span><b id="rDist">7.2 km (약 18분)</b></div>
             <div style="display:flex; justify-content:space-between;" id="rAmbRow"><span style="color:var(--ink-sub);">담당구급차</span><b id="rAmb">경기 70바 1824</b></div>
             <div style="display:flex; justify-content:space-between;" id="rMgrRow"><span style="color:var(--ink-sub);">동행매니저</span><b id="rMgr">김민지 (간호사)</b></div>
-            <div style="display:flex; justify-content:space-between;" id="rMeetRow"><span style="color:var(--ink-sub);">동행합류</span><b id="rMeet">분당차병원 본관 1층 로비</b></div>
+            <div style="display:flex; justify-content:space-between;" id="rMeetRow"><span style="color:var(--ink-sub);">동행합류</span><b id="rMeet" style="text-align:right; max-width:65%;">분당서울대학교병원 본관 1층 로비</b></div>
           </div>
-          <div style="border-top:1px dashed var(--silver-300); padding-top:12px; font-size:15px; line-height:2;">
-            <div style="display:flex; justify-content:space-between;" id="rAmbCostRow"><span>구급차 법정운임</span><b id="rAmbCost">95,500원</b></div>
+          <div style="border-top:1px dashed var(--silver-300); padding-top:12px; font-size:14.5px; line-height:2;">
+            <div style="display:flex; justify-content:space-between;" id="rAmbBaseRow"><span id="rAmbBaseLbl">구급차 기본운임 (10km)</span><b id="rAmbBase">95,500원</b></div>
+            <div style="display:flex; justify-content:space-between;" id="rAmbExtraRow"><span id="rAmbExtraLbl">거리 추가요금 (0km)</span><b id="rAmbExtra">0원</b></div>
+            <div style="display:flex; justify-content:space-between; color:var(--amber);" id="rAmbSurchargeRow"><span id="rAmbSurchargeLbl">야간·휴일 할증 (+20%)</span><b id="rAmbSurcharge">+0원</b></div>
             <div style="display:flex; justify-content:space-between;" id="rCareCostRow"><span id="rCareLbl">원내 동행 (4시간)</span><b id="rCareCost">91,000원</b></div>
             <div style="display:flex; justify-content:space-between; font-size:19px; margin-top:8px; padding-top:8px; border-top:1px solid var(--silver-200);">
               <b>합계</b><b style="color:var(--gold-dark);" id="rTotal">186,500원</b>
@@ -1599,12 +2256,12 @@
 
         <div class="sec-head">
           <div class="sec-title">실시간 호출</div>
-          <div class="sec-sub">야탑동 1.2km</div>
+          <div class="sec-sub" id="partnerCallDistBadge">7.2 km</div>
         </div>
         <div class="card" id="ambCallBox" style="border:2px solid var(--gold-main);">
-          <div style="font-size:17px; font-weight:800;">야탑동 자택 → 분당차병원</div>
-          <div style="font-size:14px; color:var(--ink-sub); margin:8px 0 14px; line-height:1.6;">
-            특수구급차 · 법정운임 95,500원<br>
+          <div style="font-size:17px; font-weight:800;" id="partnerCallRoute">분당차병원 → 분당서울대학교병원</div>
+          <div style="font-size:14px; color:var(--ink-sub); margin:8px 0 14px; line-height:1.6;" id="partnerCallMeta">
+            특수구급차 · 예상 법정운임 95,500원<br>
             도착 시 동행 매니저 인계 예정
           </div>
           <button class="btn-gold" onclick="acceptAmbCall()">호출 수락하기</button>
@@ -1724,17 +2381,41 @@
     <div class="modal-detail" id="detailContent"></div>
   </div>
 
-
-  <!-- ==================== REAL-TIME ADDRESS SEARCH MODAL ==================== -->
-  <div class="overlay" id="addrModal" onclick="if(event.target===this) closeModal('addrModal')">
-    <div class="modal" style="max-width:375px; padding:20px 16px 16px;">
+  <!-- ==================== EXPANDED CCTV MODAL ==================== -->
+  <div class="overlay" id="cctvFullModal" onclick="if(event.target===this) closeModal('cctvFullModal')">
+    <div class="modal" style="max-width:386px; padding:16px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <div style="font-size:16.5px; font-weight:800; color:var(--ink);">환자실 실시간 CCTV 관제</div>
+          <div style="font-size:11.5px; font-weight:700; color:var(--green);">● 종단간 암호화(E2EE) · 보호자 인증 연결됨</div>
+        </div>
+        <button type="button" class="back-btn" style="font-size:18px; padding:2px 6px;" onclick="closeModal('cctvFullModal')">✕</button>
+      </div>
+      <div id="cctvFullBody"></div>
+      <button type="button" class="btn-silver" style="margin-top:12px; padding:11px; font-size:14px;" onclick="closeModal('cctvFullModal')">관제 창 닫기</button>
+    </div>
+  </div>
+
+  <!-- ==================== REAL-TIME KAKAO ADDRESS SEARCH MODAL ==================== -->
+  <div class="overlay" id="addrModal" onclick="if(event.target===this) closeModal('addrModal')">
+    <div class="modal" style="max-width:375px; padding:18px 16px 16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <div class="modal-title" id="addrModalTitle" style="margin-bottom:0;">실시간 주소검색</div>
-        <span style="font-size:11px; font-weight:800; color:var(--gold-dark); background:var(--gold-soft); padding:4px 8px; border-radius:8px;" id="addrApiBadge">도로명 실시간 연동</span>
+        <span style="font-size:11px; font-weight:800; color:var(--gold-dark); background:var(--gold-soft); padding:4px 8px; border-radius:8px;" id="addrApiBadge">카카오 도로명 주소</span>
       </div>
 
-      <!-- Real-time Kakao/Daum Postcode Embed Container -->
-      <div id="daumPostcodeWrap" style="width:100%; height:290px; border:1.5px solid var(--silver-200); border-radius:14px; overflow:hidden; margin-bottom:10px; background:#fff;"></div>
+      <!-- 주요 병원 원터치 전원 선택 -->
+      <div class="preset-chips">
+        <button type="button" class="preset-chip" onclick="selectHospitalPreset('인제대학교 일산백병원', '경기 고양시 일산서구 주화로 170')">일산백병원 (~58km)</button>
+        <button type="button" class="preset-chip" onclick="selectHospitalPreset('분당서울대학교병원', '경기 성남시 분당구 구미로173번길 82')">분당서울대병원</button>
+        <button type="button" class="preset-chip" onclick="selectHospitalPreset('분당차병원', '경기 성남시 분당구 야탑로 59')">분당차병원</button>
+        <button type="button" class="preset-chip" onclick="selectHospitalPreset('삼성서울병원', '서울 강남구 일원로 81')">삼성서울병원</button>
+        <button type="button" class="preset-chip" onclick="selectHospitalPreset('서울아산병원', '서울 송파구 올림픽로43길 88')">서울아산병원</button>
+        <button type="button" class="preset-chip" onclick="selectHospitalPreset('신촌세브란스병원', '서울 서대문구 연세로 50-1')">신촌세브란스병원</button>
+      </div>
+
+      <!-- Real-time Kakao Postcode Embed Container -->
+      <div id="kakaoPostcodeWrap" style="width:100%; height:260px; border:1.5px solid var(--silver-200); border-radius:14px; overflow:hidden; margin-bottom:10px; background:#fff;"></div>
 
       <!-- Offline / Fallback Search Container -->
       <div id="fallbackAddrWrap" style="display:none;">
@@ -1780,7 +2461,413 @@
 </div>
 
 <script>
-  // East Asian Korean SVG Avatar Generator
+  // ==================== TERMS DATA & LOGIC ====================
+  const termsContentMap = {
+    service: {
+      title: '[필수] 서비스 이용약관',
+      html: `
+        <h4>제1조 (목적 및 법령 준수)</h4>
+        <p>본 약관은 케어 커넥트(이하 "회사")가 제공하는 구급차 호출·매칭 및 병원 동행 플랫폼 서비스(이하 "서비스")의 이용 조건과 회사·회원 간의 권리·의무 및 책임 사항을 규정합니다. 회사는 환자 이송 연계 및 기록 과정에서 「응급의료에 관한 법률」 및 관련 보건복지부령·고시를 준수합니다.</p>
+        <h4>제2조 (용어의 정의)</h4>
+        <ul>
+          <li>"회원"이란 본 약관에 동의하고 서비스에 가입하여 이용하는 자(일반회원 및 자격 확인을 거친 의료인 회원)를 말합니다.</li>
+          <li>"제휴 이송단"이란 관계 법령에 따라 적법하게 허가받아 구급차를 운영하며, 플랫폼을 통해 이송 서비스를 제공하는 사업자를 말합니다.</li>
+          <li>"대리 호출"이란 환자 본인이 아닌 보호자·지인 또는 의료기관 관계자가 환자를 대신해 서비스를 요청하는 것을 말합니다.</li>
+          <li>"보호자 경로공유"란 호출 시 지정된 보호자 연락처로 이송 진행 단계와 구급차 이동 현황을 확인할 수 있는 링크를 제공하는 기능을 말합니다.</li>
+        </ul>
+        <h4>제3조 (서비스의 내용 및 의료 면책)</h4>
+        <p>회사는 구급차 호출·배차·이송 연계, 보호자 경로공유 및 병원 동행 매칭 서비스를 제공합니다. 앱에 표시되는 활력징후 및 사전 중증도 평가(p-KTAS) 등은 현장 구급대원이 입력하거나 연계된 참고 정보이며, 의료기관의 최종 진단이나 의료행위를 대체하지 않습니다.</p>
+        <h4>제4조 (대리 호출 및 응급 상황 시 정보 처리)</h4>
+        <p>대리 호출 회원은 입력 정보의 정확성에 책임을 지며, 정당한 권한 없이 타인의 정보를 도용할 수 없습니다. 「응급의료에 관한 법률」상 즉각적인 응급처치가 필요해 환자의 사전 동의를 받기 어려운 긴급 상황에서는 「개인정보 보호법」 제15조 제1항 제5호에 따라 생명·신체 보호를 위한 최소한의 정보를 동의 없이 수집·이용할 수 있으며, 이송 종료 후 지체 없이 환자 또는 보호자에게 수집 사실과 권리 행사 방법을 안내합니다.</p>
+        <h4>제5조 (요금 및 결제)</h4>
+        <p>구급차 이송 요금은 「응급의료에 관한 법률」 및 시행규칙이 정한 법정 이송처치료 기준(기본요금 10km 이내, 10km 초과 시 1km당 추가요금, 야간·휴일 20% 할증, 병원 대기요금 등)에 따라 산정하며, 예상 요금은 호출 단계에서 사전 안내합니다.</p>
+        <h4>제6조 (준거법 및 관할)</h4>
+        <p>본 약관은 대한민국 법령을 준거로 하며, 분쟁 발생 시 회사 본점 소재지 관할 법원을 제1심 전속관할로 합니다.</p>
+      `
+    },
+    privacy: {
+      title: '[필수] 개인정보처리방침 (민감정보 포함)',
+      html: `
+        <h4>1. 개인정보의 처리 목적</h4>
+        <p>회사는 「개인정보 보호법」, 「정보통신망법」 등 관계 법령을 준수하며, 회원 식별·가입 관리, 구급차 호출·배차·병원 동행 연계, 보호자 경로공유, 요금 결제·정산, 민원 대응 및 법령상 출동·처치 기록 의무 이행을 목적으로 개인정보를 처리합니다.</p>
+        <h4>2. 수집 항목 및 민감정보 처리 근거</h4>
+        <ul>
+          <li><b>가입·이용:</b> 이름, 휴대전화번호, 이메일, 성별, 연령대(동의 시), 계정 식별값, 접속 로그, IP, 기기정보</li>
+          <li><b>결제·이송:</b> 결제수단·금액, 호출·배차·도착 시각, 이송 중 구급차 위치 이력, 보호자 공유 이력</li>
+          <li><b>대리 호출 및 민감정보:</b> 환자 성명·연락처·증상·감염병 여부, 의식 수준, 활력징후, 중증도(p-KTAS), 출동·처치 기록 항목</li>
+          <li><b>법적 근거:</b> 「응급의료에 관한 법률」 제48조의2(환자 상태 사전 통보 의무), 제49조(출동 및 처치 기록 의무) 및 「개인정보 보호법」 제23조 제1항 제2호에 근거하여 적정 배차 및 도착 병원 사전 통보를 위해 수집합니다.</li>
+        </ul>
+        <h4>3. 보유 및 이용 기간</h4>
+        <ul>
+          <li>대금결제·거래 기록 및 이송·안전·대리 요청 로그: 5년</li>
+          <li>소비자 불만·분쟁 처리 기록: 3년</li>
+          <li>위치정보 수집·이용·제공 사실 확인자료, 이송 중 구급차 위치 이력, 접속 로그: 1년</li>
+        </ul>
+        <h4>4. 제3자 제공</h4>
+        <p>안전한 배차·이송·인계를 위해 제휴 이송단 및 도착 의료기관에 출발·도착지, 연락처, 환자 상태 정보를 제공하며, 보호자 경로공유 수신자에게는 이송 완료 시까지 한시적으로 이송 상태 및 실시간 위치를 제공합니다.</p>
+        <h4>5. 권익침해 구제방법</h4>
+        <p>개인정보 침해 상담은 개인정보 침해신고센터(국번없이 118) 또는 개인정보 분쟁조정위원회(1833-6972)를 통해 문의할 수 있습니다.</p>
+      `
+    },
+    location: {
+      title: '[필수] 위치기반서비스 이용약관',
+      html: `
+        <h4>제1조 (목적)</h4>
+        <p>본 약관은 회원의 개인위치정보 수집·이용·제공에 관한 권리·의무 및 절차를 규정합니다.</p>
+        <h4>제2조 (수집·이용 목적 및 범위)</h4>
+        <ul>
+          <li><b>회원 단말 위치:</b> 주소 검색 화면에서 현재 위치를 확인할 때 탑승지 주소 자동 입력 목적으로 1회 수집하며, 주소 변환 즉시 파기합니다.</li>
+          <li><b>이송 중 구급차 위치:</b> 이송 관제, 도착 예정 안내, 보호자 경로공유를 위해 환자 탑승 후부터 이송 완료 시까지 현장 구급대원 단말의 GPS로 수집합니다.</li>
+        </ul>
+        <h4>제3조 (제공 및 보유·파기)</h4>
+        <p>보호자 경로공유 시 지정된 수신자에게 환자 탑승 후부터 이송 완료 시까지만 구급차 위치를 제공합니다. 이송 중 구급차 위치 이력은 이송 완료 후 1년간 보관 뒤 파기하며, 위치정보 수집·이용·제공 사실 확인자료는 「위치정보의 보호 및 이용 등에 관한 법률」 제16조 제2항에 따라 12개월간 보관 후 파기합니다.</p>
+        <h4>제4조 (아동 보호의무자 동의 적용 제외)</h4>
+        <p>회사는 만 14세 미만의 가입을 제한하므로, 8세 이하 아동 등의 보호의무자 동의 절차는 적용되지 않습니다.</p>
+      `
+    },
+    policy: {
+      title: '[필수] 서비스 운영정책',
+      html: `
+        <h4>1. 금지행위</h4>
+        <p>안전하고 공정한 서비스 이용을 위해 허위 호출·상습 취소(노쇼), 악의적 환불 요구, 현장 구급대원 및 동행 매니저 업무 방해, 폭언·폭행·성희롱, 개인·위치정보 오남용, 대리 호출 시 허위 정보 입력 및 무단 도용을 금지합니다.</p>
+        <h4>2. 보호자 공유 수칙</h4>
+        <p>이송 현황 경로공유 링크는 필요한 최소 인원에게만 공유해야 하며, 수신자는 전달받은 위치 및 환자 정보를 외부에 2차 유포할 수 없습니다.</p>
+        <h4>3. 제재 기준 및 이의제기</h4>
+        <ul>
+          <li>허위 호출·반복 취소: 경고 → 7일 이용 제한 → 30일 이용 제한</li>
+          <li>위치·개인정보 오남용: 경고 → 30일 이용 제한</li>
+          <li>악의적 환불·사기, 폭언·폭행·성희롱, 대리 호출 허위·무단 사용: 즉시 30일 이용 제한 및 법적 조치·수사 협조</li>
+          <li>제재 통보를 받은 회원은 제재일로부터 14일 이내에 고객센터를 통해 이의를 제기할 수 있습니다.</li>
+        </ul>
+      `
+    },
+    age: {
+      title: '[필수] 만 14세 이상 확인',
+      html: `
+        <h4>만 14세 이상 가입 안내</h4>
+        <p>케어 커넥트 서비스는 만 14세 이상만 회원으로 가입할 수 있습니다. 본 항목에 동의하시면 가입자 본인이 만 14세 이상임을 확인한 것으로 간주합니다.</p>
+        <p>만 14세 미만은 직접 회원으로 가입할 수 없으며, 보호자 등 만 14세 이상 회원이 대신 구급차 및 동행 서비스를 호출할 수 있습니다. (긴급 응급상황 시에는 119에 신고해 주세요.)</p>
+        <p>만 14세 미만임이 확인된 계정은 즉시 이용이 제한되며 수집된 개인정보는 지체 없이 파기됩니다.</p>
+      `
+    },
+    marketing: {
+      title: '[선택] 마케팅 정보 수신 동의',
+      html: `
+        <h4>수신 항목 및 발송 채널</h4>
+        <ul>
+          <li><b>안내 정보:</b> 케어 커넥트 신규 서비스·기능 안내, 이벤트 및 프로모션, 맞춤형 돌봄·이송 혜택 안내</li>
+          <li><b>발송 방법:</b> 앱 푸시 알림, 카카오톡 알림톡, 문자메시지(SMS)</li>
+        </ul>
+        <p>마케팅 정보 수신에 동의하지 않으셔도 기본 서비스 이용에는 전혀 제한이 없으며, 앱 설정에서 언제든지 수신 여부를 변경하실 수 있습니다.</p>
+      `
+    }
+  };
+
+  let activeTermKey = 'service';
+
+  function toggleAllTerms(checked) {
+    document.querySelectorAll('.term-chk').forEach(chk => {
+      chk.checked = checked;
+    });
+    syncTermsState();
+  }
+
+  function syncTermsState() {
+    const allChks = Array.from(document.querySelectorAll('.term-chk'));
+    const reqChks = Array.from(document.querySelectorAll('.req-term'));
+    const allChecked = allChks.every(c => c.checked);
+    const reqChecked = reqChks.every(c => c.checked);
+
+    document.getElementById('chkAllTerms').checked = allChecked;
+    const btn = document.getElementById('btnTermsNext');
+    btn.disabled = !reqChecked;
+    btn.textContent = reqChecked ? '동의하고 시작하기' : '필수 약관에 동의해 주세요';
+  }
+
+  function openTermDetail(key) {
+    activeTermKey = key;
+    const data = termsContentMap[key];
+    if (!data) return;
+    document.getElementById('termDetailTitle').textContent = data.title;
+    document.getElementById('termDetailBody').innerHTML = data.html;
+    document.getElementById('termsDetailModal').classList.add('show');
+  }
+
+  function closeTermDetail() {
+    document.getElementById('termsDetailModal').classList.remove('show');
+  }
+
+  function agreeCurrentTermAndClose() {
+    const chk = document.getElementById('chk-' + activeTermKey);
+    if (chk) {
+      chk.checked = true;
+      syncTermsState();
+    }
+    closeTermDetail();
+  }
+
+  function completeTerms() {
+    document.getElementById('termsScreen').classList.add('hide');
+    setTimeout(() => {
+      if (!userNoticeShown) {
+        userNoticeShown = true;
+        document.getElementById('userNoticeModal').classList.add('show');
+      }
+    }, 300);
+  }
+
+  function reopenTermsScreen() {
+    document.getElementById('termsScreen').classList.remove('hide');
+  }
+
+  // ==================== REALISTIC COORDINATE & DISTANCE ENGINE ====================
+  const geoCatalog = [
+    // Major Hospitals
+    { keys: ['분당차병원', '야탑로 59'], lat: 37.4106, lng: 127.1257 },
+    { keys: ['분당서울대', '분당서울대학교병원', '구미로173번길'], lat: 37.3519, lng: 127.1232 },
+    { keys: ['일산백병원', '인제대학교일산백병원', '주화로 170'], lat: 37.6744, lng: 126.7483 },
+    { keys: ['일산차병원', '중앙로 1205'], lat: 37.6565, lng: 126.7745 },
+    { keys: ['국립암센터', '일산로 323'], lat: 37.6690, lng: 126.7836 },
+    { keys: ['명지병원', '화수로14번길'], lat: 37.6423, lng: 126.8313 },
+    { keys: ['일산병원', '일산로 100'], lat: 37.6462, lng: 126.7934 },
+    { keys: ['삼성서울병원', '일원로 81'], lat: 37.4881, lng: 127.0856 },
+    { keys: ['서울아산병원', '올림픽로43길'], lat: 37.5266, lng: 127.1082 },
+    { keys: ['신촌세브란스', '세브란스병원', '연세로 50'], lat: 37.5621, lng: 126.9408 },
+    { keys: ['강남세브란스', '언주로 211'], lat: 37.4928, lng: 127.0463 },
+    { keys: ['서울대학교병원', '서울대병원', '대학로 101'], lat: 37.5796, lng: 126.9990 },
+    { keys: ['서울성모병원', '반포대로 222'], lat: 37.5018, lng: 127.0049 },
+    { keys: ['고려대학교안암', '고대안암', '고려대로 73'], lat: 37.5870, lng: 127.0264 },
+    { keys: ['경희의료원', '경희대학교병원', '경희대로 23'], lat: 37.5939, lng: 127.0518 },
+    { keys: ['한양대학교병원', '한양대병원', '왕십리로 222'], lat: 37.5594, lng: 127.0445 },
+    { keys: ['중앙대학교병원', '중앙대병원', '흑석로 102'], lat: 37.5071, lng: 126.9608 },
+    { keys: ['이대목동병원', '안양천로 1071'], lat: 37.5363, lng: 126.8861 },
+    { keys: ['이대서울병원', '공항대로 260'], lat: 37.5572, lng: 126.8362 },
+    { keys: ['보라매병원', '보라매로5길'], lat: 37.4937, lng: 126.9242 },
+    { keys: ['건국대학교병원', '건대병원', '능동로 120'], lat: 37.5408, lng: 127.0722 },
+    { keys: ['분당제생병원', '서현로180번길'], lat: 37.3881, lng: 127.1217 },
+    { keys: ['분당베스트병원', '성남대로 916'], lat: 37.4117, lng: 127.1286 },
+    { keys: ['참조은병원', '광주대로 45'], lat: 37.4095, lng: 127.2550 },
+    { keys: ['아주대학교병원', '아주대병원', '월드컵로 164'], lat: 37.2795, lng: 127.0478 },
+    { keys: ['한림대학교성심병원', '평촌성심병원', '관평로170번길'], lat: 37.3917, lng: 126.9623 },
+    { keys: ['가천대길병원', '길병원', '남동대로774번길'], lat: 37.4521, lng: 126.7091 },
+    { keys: ['인하대병원', '인항로 27'], lat: 37.4586, lng: 126.6322 },
+    { keys: ['용인세브란스', '동백죽전대로 363'], lat: 37.2722, lng: 127.1476 },
+    { keys: ['동탄성심병원', '큰재봉길 7'], lat: 37.2167, lng: 127.0796 },
+    { keys: ['의정부성모병원', '천보로 271'], lat: 37.7586, lng: 127.0776 },
+    { keys: ['순천향대학교부천', '부천순천향', '조마루로 170'], lat: 37.4986, lng: 126.7634 },
+    // Districts / Cities fallback
+    { keys: ['야탑', '장미마을', '매화마을', '효사랑'], lat: 37.4115, lng: 127.1285 },
+    { keys: ['구미동', '무지개마을'], lat: 37.3442, lng: 127.1145 },
+    { keys: ['서현동'], lat: 37.3850, lng: 127.1235 },
+    { keys: ['정자동'], lat: 37.3665, lng: 127.1082 },
+    { keys: ['판교'], lat: 37.3948, lng: 127.1112 },
+    { keys: ['분당구', '성남시'], lat: 37.3827, lng: 127.1189 },
+    { keys: ['태전동', '광주시', '경안동', '오포'], lat: 37.3935, lng: 127.2432 },
+    { keys: ['일산서구', '대화동', '주엽동'], lat: 37.6752, lng: 126.7506 },
+    { keys: ['일산동구', '마두동', '백석동', '장항동'], lat: 37.6584, lng: 126.7750 },
+    { keys: ['덕양구', '화정동', '고양시'], lat: 37.6347, lng: 126.8326 },
+    { keys: ['강남구'], lat: 37.4979, lng: 127.0276 },
+    { keys: ['서초구'], lat: 37.4837, lng: 127.0324 },
+    { keys: ['송파구'], lat: 37.5145, lng: 127.1059 },
+    { keys: ['강동구'], lat: 37.5301, lng: 127.1238 },
+    { keys: ['종로구', '중구'], lat: 37.5730, lng: 126.9794 },
+    { keys: ['서대문구', '마포구'], lat: 37.5663, lng: 126.9368 },
+    { keys: ['영등포구', '구로구', '동작구'], lat: 37.5163, lng: 126.9065 },
+    { keys: ['강서구', '양천구'], lat: 37.5509, lng: 126.8495 },
+    { keys: ['노원구', '도봉구', '강북구', '성북구', '동대문구'], lat: 37.6100, lng: 127.0450 },
+    { keys: ['용인시', '수지구', '기흥구'], lat: 37.2750, lng: 127.1150 },
+    { keys: ['수원시', '영통구', '팔달구'], lat: 37.2636, lng: 127.0286 },
+    { keys: ['하남시'], lat: 37.5393, lng: 127.2148 },
+    { keys: ['안양시', '과천시', '의왕시', '군포시'], lat: 37.3943, lng: 126.9568 },
+    { keys: ['부천시'], lat: 37.5034, lng: 126.7660 },
+    { keys: ['인천'], lat: 37.4563, lng: 126.7052 }
+  ];
+
+  function lookupLocalCoord(addrText) {
+    if (!addrText) return null;
+    const norm = addrText.replace(/\s+/g, '');
+    for (const item of geoCatalog) {
+      for (const k of item.keys) {
+        if (norm.includes(k.replace(/\s+/g, ''))) {
+          return { lat: item.lat, lng: item.lng };
+        }
+      }
+    }
+    return null;
+  }
+
+  function haversineKm(c1, c2) {
+    const R = 6371;
+    const dLat = (c2.lat - c1.lat) * Math.PI / 180;
+    const dLng = (c2.lng - c1.lng) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(c1.lat * Math.PI / 180) * Math.cos(c2.lat * Math.PI / 180) *
+              Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  let routeDistanceKm = 7.2;
+  let routeDurationMin = 18;
+  let startCoord = { lat: 37.4106, lng: 127.1257 };
+  let endCoord = { lat: 37.3519, lng: 127.1232 };
+
+  async function geocodeNominatim(query) {
+    const clean = query.split('·')[0].replace(/\(.*?\)/g, ' ').trim();
+    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&q=${encodeURIComponent(clean)}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2200);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      const data = await res.json();
+      if (data && data.length > 0) {
+        return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+      }
+    } catch (e) {
+      clearTimeout(timer);
+    }
+    return null;
+  }
+
+  async function fetchOsrmRoute(c1, c2) {
+    const url = `https://router.project-osrm.org/route/v1/driving/${c1.lng},${c1.lat};${c2.lng},${c2.lat}?overview=false`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2200);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      const data = await res.json();
+      if (data && data.routes && data.routes.length > 0) {
+        const distKm = Math.round((data.routes[0].distance / 1000) * 10) / 10;
+        const durMin = Math.max(5, Math.round(data.routes[0].duration / 60));
+        return { distKm, durMin };
+      }
+    } catch (e) {
+      clearTimeout(timer);
+    }
+    return null;
+  }
+
+  async function recalculateRouteMetrics(rawRoadHintStart, rawRoadHintEnd) {
+    // 1. Immediate local coordinate estimation so UI updates with 0ms lag
+    const localStart = lookupLocalCoord(rawRoadHintStart || startLoc);
+    const localEnd = lookupLocalCoord(rawRoadHintEnd || endLoc);
+    if (localStart) startCoord = localStart;
+    if (localEnd) endCoord = localEnd;
+
+    if (startCoord && endCoord) {
+      const straight = haversineKm(startCoord, endCoord);
+      const winding = straight > 25 ? 1.31 : 1.24;
+      routeDistanceKm = Math.max(1.2, Math.round(straight * winding * 10) / 10);
+      routeDurationMin = Math.max(6, Math.round((routeDistanceKm / (straight > 25 ? 48 : 26)) * 60));
+      renderAmbulances();
+      updateTotal();
+    }
+
+    // 2. Async refinement via real road routing (Nominatim + OSRM)
+    try {
+      const [gStart, gEnd] = await Promise.all([
+        localStart ? Promise.resolve(localStart) : geocodeNominatim(rawRoadHintStart || startLoc),
+        localEnd ? Promise.resolve(localEnd) : geocodeNominatim(rawRoadHintEnd || endLoc)
+      ]);
+      if (gStart) startCoord = gStart;
+      if (gEnd) endCoord = gEnd;
+
+      if (startCoord && endCoord) {
+        const osrm = await fetchOsrmRoute(startCoord, endCoord);
+        if (osrm && osrm.distKm > 0.3) {
+          routeDistanceKm = osrm.distKm;
+          routeDurationMin = osrm.durMin;
+          renderAmbulances();
+          updateTotal();
+        }
+      }
+    } catch (e) {
+      // Keep local fallback silently
+    }
+  }
+
+  // ==================== STATUTORY AMBULANCE FARE & SURCHARGE ENGINE ====================
+  // 2026.8.14 개정 응급의료에 관한 법률 시행규칙 [별표 3] 기준
+  // - 특수구급차: 기본 10km 95,500원 / 10km 초과 시 매 1km당 2,300원
+  // - 일반구급차: 기본 10km 40,000원 / 10km 초과 시 매 1km당 1,500원
+  // - 야간(18:00~익일 09:00) 및 토요일·일요일·공휴일(전일): 기본요금·추가요금 각 20% 가산
+  const koreanHolidays2026 = new Set([
+    '01-01', '02-16', '02-17', '02-18', '03-01', '03-02',
+    '05-05', '05-24', '05-25', '06-06', '08-15', '08-17',
+    '09-24', '09-25', '09-26', '10-03', '10-05', '10-09', '12-25'
+  ]);
+
+  let resvDateObj = null; // Date object for selected reservation day
+
+  function getActiveFareContext() {
+    const now = new Date();
+    let targetDate = now;
+    let hour = now.getHours();
+    let minute = now.getMinutes();
+
+    if (serviceType === 'resv') {
+      if (resvDateObj) targetDate = resvDateObj;
+      const parts = (carePackage === 'care_only' ? meetTime : resvTime).split(':');
+      hour = parseInt(parts[0], 10) || 0;
+      minute = parseInt(parts[1], 10) || 0;
+    }
+
+    const dow = targetDate.getDay(); // 0=Sun, 6=Sat
+    const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
+    const dd = String(targetDate.getDate()).padStart(2, '0');
+    const mmdd = `${mm}-${dd}`;
+    const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+
+    const isWeekend = (dow === 0 || dow === 6);
+    const isHoliday = koreanHolidays2026.has(mmdd);
+    const isNight = (hour >= 18 || hour < 9);
+
+    let hasSurcharge = false;
+    let reasonLabel = '';
+    if (isHoliday) {
+      hasSurcharge = true;
+      reasonLabel = `${timeStr} 공휴일 할증 +20%`;
+    } else if (isWeekend) {
+      hasSurcharge = true;
+      reasonLabel = `${timeStr} 주말·휴일 할증 +20%`;
+    } else if (isNight) {
+      hasSurcharge = true;
+      reasonLabel = `${timeStr} 야간할증 +20%`;
+    } else {
+      hasSurcharge = false;
+      reasonLabel = `${timeStr} 주간 기본요율`;
+    }
+
+    return { hasSurcharge, reasonLabel, timeStr, isNight, isWeekend, isHoliday };
+  }
+
+  function calcAmbulanceFare(ambType, distKm) {
+    const isSpecial = (ambType === '특수');
+    const baseFare = isSpecial ? 95500 : 40000;
+    const perKmRate = isSpecial ? 2300 : 1500;
+    const extraKm = Math.ceil(Math.max(0, distKm - 10));
+    const extraFare = extraKm * perKmRate;
+    const subTotal = baseFare + extraFare;
+
+    const ctx = getActiveFareContext();
+    const surchargeFare = ctx.hasSurcharge ? Math.round(subTotal * 0.2) : 0;
+    const totalFare = subTotal + surchargeFare;
+
+    return {
+      isSpecial,
+      baseFare,
+      perKmRate,
+      extraKm,
+      extraFare,
+      subTotal,
+      surchargeFare,
+      totalFare,
+      ctx
+    };
+  }
+
+  // ==================== AVATAR GENERATOR ====================
   function makeKoreanAvatar(opts) {
     const { gender, ageGroup, outfit, skin = '#F2D2BD', hair = '#23201E' } = opts;
     const isGray = ageGroup === '60s';
@@ -1795,11 +2882,9 @@
       } else if (ageGroup === '50s') {
         hairSvg = `<path d="M20 46 Q20 15 50 15 Q80 15 80 46 Q82 64 70 64 L68 42 Q50 33 32 42 L30 64 Q18 64 20 46 Z" fill="${hairColor}"/>`;
       } else {
-        // 60s neat short perm
         hairSvg = `<path d="M21 44 Q19 16 50 15 Q81 16 79 44 Q78 56 69 55 L68 39 Q50 31 32 39 L31 55 Q22 56 21 44 Z" fill="${hairColor}"/>`;
       }
     } else {
-      // Male neat Korean cut
       hairSvg = `<path d="M24 44 Q24 16 50 15 Q76 16 76 44 L73 37 Q50 28 27 37 Z" fill="${hairColor}"/>`;
     }
 
@@ -1810,36 +2895,29 @@
     return `
       <svg viewBox="0 0 100 100" width="100%" height="100%">
         <rect width="100" height="100" fill="#F2EFE9"/>
-        <!-- Shoulders -->
         <path d="M14 100 Q18 74 50 74 Q82 74 86 100 Z" fill="${suitColor}"/>
         <path d="M38 74 L50 86 L62 74" fill="${collarColor}"/>
-        <!-- Neck -->
         <rect x="43" y="64" width="14" height="14" rx="5" fill="${skin}"/>
-        <!-- Ears -->
         <circle cx="27" cy="49" r="5" fill="${skin}"/>
         <circle cx="73" cy="49" r="5" fill="${skin}"/>
-        <!-- Face -->
         <ellipse cx="50" cy="48" rx="22" ry="24" fill="${skin}"/>
         ${hairSvg}
-        <!-- Eyebrows -->
         <path d="M36 42 Q41 40 45 42" stroke="${hairColor}" stroke-width="2" fill="none" stroke-linecap="round"/>
         <path d="M55 42 Q59 40 64 42" stroke="${hairColor}" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <!-- Eyes (East Asian gentle eyes) -->
         <ellipse cx="40.5" cy="48" rx="2.6" ry="2.2" fill="#23201E"/>
         <ellipse cx="59.5" cy="48" rx="2.6" ry="2.2" fill="#23201E"/>
-        <!-- Nose & Smile -->
         <path d="M50 49 L49 54 L52 54" stroke="#C9A28C" stroke-width="1.6" fill="none" stroke-linecap="round"/>
         ${smileLine}
       </svg>
     `;
   }
 
-  // 5 Ambulances near Bundang CHA Hospital (Yatap-dong) with 8~10 varied-rating reviews each
+  // ==================== DATA ====================
   const ambulances = [
     {
       id: 0, type: '특수', org: '분당 중앙이송단', plate: '경기 70바 1824',
       driver: '김도훈', age: '41세', nat: '대한민국', rating: '4.9', reviews: 128,
-      eta: '4분', price: 95500,
+      eta: '4분',
       feedback: '야탑 차병원 진입로를 잘 아시고 흔들림 없이 안전하게 모셔주셨어요.',
       avatar: { gender: 'M', ageGroup: '40s', outfit: 'medic' },
       reviewList: [
@@ -1857,7 +2935,7 @@
     {
       id: 1, type: '특수', org: '성남 세이프이송단', plate: '경기 70바 3902',
       driver: '이정수', age: '48세', nat: '대한민국', rating: '4.8', reviews: 94,
-      eta: '6분', price: 95500,
+      eta: '6분',
       feedback: '아버님 침대 이동 시 너무 조심스럽게 도와주셔서 감사했습니다.',
       avatar: { gender: 'M', ageGroup: '50s', outfit: 'medic' },
       reviewList: [
@@ -1874,7 +2952,7 @@
     {
       id: 2, type: '특수', org: '경기남부 응급이송단', plate: '경기 70바 5147',
       driver: '박성민', age: '35세', nat: '대한민국', rating: '5.0', reviews: 76,
-      eta: '7분', price: 95500,
+      eta: '7분',
       feedback: '도착 5분 전 미리 연락 주시고 외래 접수 입구까지 친절히 안내해 주셨어요.',
       avatar: { gender: 'M', ageGroup: '20s', outfit: 'medic' },
       reviewList: [
@@ -1892,7 +2970,7 @@
     {
       id: 3, type: '일반', org: '분당베스트병원 구급차', plate: '경기 72아 2041',
       driver: '최현우', age: '52세', nat: '대한민국', rating: '4.9', reviews: 61,
-      eta: '5분', price: 40000,
+      eta: '5분',
       feedback: '야탑 분당베스트병원 차량이라 믿음이 갔고 단거리 외래도 빠르게 와주셨습니다.',
       avatar: { gender: 'M', ageGroup: '50s', outfit: 'medic' },
       reviewList: [
@@ -1908,7 +2986,7 @@
     {
       id: 4, type: '일반', org: '야탑 효사랑요양원 구급차', plate: '경기 73자 6618',
       driver: '정태호', age: '58세', nat: '대한민국', rating: '4.8', reviews: 45,
-      eta: '9분', price: 40000,
+      eta: '9분',
       feedback: '어르신 대하는 태도가 정말 따뜻하시고 휠체어 승하차도 능숙하셨습니다.',
       avatar: { gender: 'M', ageGroup: '60s', outfit: 'medic' },
       reviewList: [
@@ -1923,7 +3001,6 @@
     }
   ];
 
-  // 7 Korean Care Managers (20s: 3, 40s: 1, 50s: 1, 60s: 2 | Male 3 : Female 4 | 야탑동 4명, 구미동 3명)
   const managers = [
     {
       id: 0, name: '김민지', gender: '여성', age: 26, ageGroup: '20s', nat: '대한민국',
@@ -2049,10 +3126,10 @@
   let selectedAmbId = 0;
   let selectedMgrId = 0;
   let hubFilter = 'all';
-  let carePackage = 'both'; // 'both' | 'amb_only' | 'care_only'
+  let carePackage = 'both';
   let careHours = 4;
-  let serviceType = 'now'; // 'now' | 'resv'
-  let resvDate = '내일 (12/11)';
+  let serviceType = 'now';
+  let resvDate = '내일';
   let resvTime = '09:30';
   let startLoc = '분당차병원 (성남시 분당구 야탑로 59)';
   let endLoc = '분당서울대학교병원 (구미로173번길 82)';
@@ -2060,18 +3137,19 @@
   let meetPlaceCustom = false;
   let meetTime = '10:00';
   let meetTimeCustom = false;
-  let activeAddrTarget = 'start'; // 'start' | 'end' | 'meet'
-  let activeTimeTarget = 'meet'; // 'meet' | 'resv'
+  let activeAddrTarget = 'start';
+  let activeTimeTarget = 'meet';
   let wheelHourVal = 10;
   let wheelMinVal = 0;
 
   const addrDatabase = [
-    { name: '야탑동 장미마을 현대아파트', road: '경기 성남시 분당구 야탑로 135' },
-    { name: '야탑동 매화마을 공무원아파트', road: '경기 성남시 분당구 매화로 37' },
-    { name: '야탑 효사랑요양원', road: '경기 성남시 분당구 야탑로 81' },
-    { name: '구미동 무지개마을 청구아파트', road: '경기 성남시 분당구 구미로 115' },
-    { name: '분당차병원', road: '경기 성남시 분당구 야탑로 59' },
+    { name: '인제대학교 일산백병원', road: '경기 고양시 일산서구 주화로 170' },
     { name: '분당서울대학교병원', road: '경기 성남시 분당구 구미로173번길 82' },
+    { name: '분당차병원', road: '경기 성남시 분당구 야탑로 59' },
+    { name: '삼성서울병원', road: '서울 강남구 일원로 81' },
+    { name: '서울아산병원', road: '서울 송파구 올림픽로43길 88' },
+    { name: '신촌세브란스병원', road: '서울 서대문구 연세로 50-1' },
+    { name: '야탑동 장미마을 현대아파트', road: '경기 성남시 분당구 야탑로 135' },
     { name: '분당베스트병원', road: '경기 성남시 분당구 성남대로 916' },
     { name: '분당제생병원', road: '경기 성남시 분당구 서현로180번길 20' },
     { name: '경기광주 참조은병원', road: '경기 광주시 광주대로 45' }
@@ -2082,12 +3160,19 @@
 
   function won(n) { return n.toLocaleString('ko-KR') + '원'; }
 
+  function formatDuration(min) {
+    if (min < 60) return `약 ${min}분`;
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    return m > 0 ? `약 ${h}시간 ${m}분` : `약 ${h}시간`;
+  }
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(window._t);
-    window._t = setTimeout(() => t.classList.remove('show'), 2200);
+    window._t = setTimeout(() => t.classList.remove('show'), 2300);
   }
 
   function closeModal(id) {
@@ -2098,24 +3183,62 @@
     document.getElementById(btnId).disabled = !document.getElementById(chkId).checked;
   }
 
+  // Dynamic Reservation Dates from Today
+  function initResvDates() {
+    const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+    const labels = ['오늘', '내일', '모레'];
+    const wrap = document.getElementById('datePills');
+    const now = new Date();
+    let html = '';
+
+    for (let i = 0; i < 4; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      const dow = dayNames[d.getDay()];
+      const topLbl = i < 3 ? labels[i] : `${dow}요일`;
+      const fullLbl = `${topLbl} (${m}/${day})`;
+      const isDefault = (i === 1);
+      if (isDefault) {
+        resvDate = fullLbl;
+        resvDateObj = d;
+      }
+      html += `<button type="button" class="date-pill ${isDefault ? 'active' : ''}" data-ts="${d.getTime()}" onclick="selectResvDate(this, '${fullLbl}')">${topLbl}<span>${m}/${day}(${dow})</span></button>`;
+    }
+    wrap.innerHTML = html;
+  }
+
   function renderAmbulances() {
     const wrap = document.getElementById('ambList');
-    wrap.innerHTML = ambulances.map(a => `
-      <div class="amb-card ${a.id === selectedAmbId ? 'selected' : ''}" onclick="selectAmb(${a.id}); openAmbDetail(${a.id});">
-        <div class="avatar">${makeKoreanAvatar(a.avatar)}</div>
-        <div class="amb-info">
-          <div class="amb-top">
-            <span class="${a.type === '특수' ? 'tag-special' : 'tag-normal'}">${a.type}</span>
-            <span class="amb-name">${a.org}</span>
+    wrap.innerHTML = ambulances.map(a => {
+      const fare = calcAmbulanceFare(a.type, routeDistanceKm);
+      let subTag = '10km 이내 기본운임';
+      if (fare.extraKm > 0 && fare.ctx.hasSurcharge) {
+        subTag = `초과 ${fare.extraKm}km + 할증 20%`;
+      } else if (fare.extraKm > 0) {
+        subTag = `초과 ${fare.extraKm}km (${won(fare.perKmRate)}/km)`;
+      } else if (fare.ctx.hasSurcharge) {
+        subTag = `기본운임 + 할증 20%`;
+      }
+
+      return `
+        <div class="amb-card ${a.id === selectedAmbId ? 'selected' : ''}" onclick="selectAmb(${a.id}); openAmbDetail(${a.id});">
+          <div class="avatar">${makeKoreanAvatar(a.avatar)}</div>
+          <div class="amb-info">
+            <div class="amb-top">
+              <span class="${a.type === '특수' ? 'tag-special' : 'tag-normal'}">${a.type}</span>
+              <span class="amb-name">${a.org}</span>
+            </div>
+            <div class="amb-meta">${a.plate} · ${a.driver} 기사님 · ★ ${a.rating}</div>
+            <div class="amb-fare-tag">${subTag}</div>
           </div>
-          <div class="amb-meta">${a.plate} · ${a.driver} 기사님 · ★ ${a.rating}</div>
+          <div class="amb-right">
+            <div class="amb-eta">${a.eta}</div>
+            <div class="amb-price">${won(fare.totalFare)}</div>
+          </div>
         </div>
-        <div class="amb-right">
-          <div class="amb-eta">${a.eta}</div>
-          <div class="amb-price">${won(a.price)}</div>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   function setHubFilter(area) {
@@ -2191,6 +3314,7 @@
 
   function openAmbDetail(id) {
     const a = ambulances[id];
+    const fare = calcAmbulanceFare(a.type, routeDistanceKm);
     document.getElementById('detailContent').innerHTML = `
       <div class="modal-scroll">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
@@ -2204,10 +3328,11 @@
           </div>
           <button class="back-btn" style="font-size:18px; padding:4px 8px;" onclick="closeModal('detailModal')">✕</button>
         </div>
-        <div style="font-size:14px; line-height:1.75; color:var(--ink); background:var(--surface-soft); padding:11px 13px; border-radius:14px; border:1px solid var(--silver-200);">
+        <div style="font-size:13.5px; line-height:1.75; color:var(--ink); background:var(--surface-soft); padding:11px 13px; border-radius:14px; border:1px solid var(--silver-200);">
           <div><b>담당 기사:</b> ${a.driver} (${a.age} · ${a.nat})</div>
-          <div><b>평점:</b> ★ ${a.rating} (전체 후기 ${a.reviews}건)</div>
-          <div><b>기본 운임:</b> ${won(a.price)} · 예상 도착 ${a.eta}</div>
+          <div><b>평점:</b> ★ ${a.rating} (전체 후기 ${a.reviews}건) · 도착 ${a.eta}</div>
+          <div><b>현 구간 예상 운임 (${routeDistanceKm}km):</b> ${won(fare.totalFare)}</div>
+          <div style="font-size:12px; color:var(--ink-sub);">기본 ${won(fare.baseFare)} + 초과 ${fare.extraKm}km(${won(fare.extraFare)})${fare.ctx.hasSurcharge ? ` + 할증 20%(${won(fare.surchargeFare)})` : ''}</div>
         </div>
         <div class="rev-header">
           <span class="rev-title">이용자 리뷰 (${a.reviewList.length}건)</span>
@@ -2288,8 +3413,12 @@
   function updateTotal() {
     const a = ambulances[selectedAmbId];
     const m = managers[selectedMgrId];
-    const ambCost = carePackage === 'care_only' ? 0 : a.price;
-    const careCost = carePackage === 'amb_only' ? 0 : (40000 + Math.max(0, careHours - 1) * 17000);
+    const fare = calcAmbulanceFare(a.type, routeDistanceKm);
+    const hasAmb = (carePackage !== 'care_only');
+    const hasCare = (carePackage !== 'amb_only');
+
+    const ambCost = hasAmb ? fare.totalFare : 0;
+    const careCost = hasCare ? (40000 + Math.max(0, careHours - 1) * 17000) : 0;
     const total = ambCost + careCost;
 
     const pkgNames = {
@@ -2301,38 +3430,90 @@
     document.getElementById('rPkgName').textContent = pkgNames[carePackage];
     document.getElementById('mainDispatchBtn').textContent = getMainCtaLabel();
 
-    document.getElementById('selectedMgrLabel').textContent = `${m.name} (${m.job})`;
-    document.getElementById('sumAmb').textContent = won(ambCost);
+    // Update Route Distance & Surcharge Pill
+    const durStr = formatDuration(routeDurationMin);
+    document.getElementById('routeDistText').textContent = `예상 이송거리 ${routeDistanceKm.toFixed(1)} km · ${durStr}`;
+    if (fare.extraKm > 0) {
+      document.getElementById('routeRuleText').textContent =
+        `기본 10km + 초과 ${fare.extraKm}km (${won(fare.perKmRate)}/km 적용)`;
+    } else {
+      document.getElementById('routeRuleText').textContent =
+        `기본 10km 이내 구간 (초과 시 ${won(fare.perKmRate)}/km)`;
+    }
+
+    const pill = document.getElementById('surchargeStatusPill');
+    pill.textContent = fare.ctx.reasonLabel;
+    pill.className = 'surcharge-pill ' + (fare.ctx.hasSurcharge ? 'active' : 'normal');
+
+    // Update Total Breakdown Rows
+    document.getElementById('sumAmbBaseRow').style.display = hasAmb ? 'flex' : 'none';
+    document.getElementById('sumAmbBaseLbl').textContent = `${a.type}구급차 기본운임 (10km 이내)`;
+    document.getElementById('sumAmbBase').textContent = won(fare.baseFare);
+
+    const showExtra = hasAmb && fare.extraKm > 0;
+    document.getElementById('sumAmbExtraRow').style.display = showExtra ? 'flex' : 'none';
+    document.getElementById('sumAmbExtraLbl').textContent = `거리 추가요금 (초과 ${fare.extraKm}km × ${won(fare.perKmRate)})`;
+    document.getElementById('sumAmbExtra').textContent = '+' + won(fare.extraFare);
+
+    const showSurcharge = hasAmb && fare.ctx.hasSurcharge;
+    document.getElementById('sumAmbSurchargeRow').style.display = showSurcharge ? 'flex' : 'none';
+    document.getElementById('sumAmbSurchargeLbl').textContent = `${fare.ctx.reasonLabel}`;
+    document.getElementById('sumAmbSurcharge').textContent = '+' + won(fare.surchargeFare);
+
+    document.getElementById('sumCareRow').style.display = hasCare ? 'flex' : 'none';
     document.getElementById('sumCareLbl').textContent = `원내 동행 (${careHours}시간)`;
     document.getElementById('sumCare').textContent = won(careCost);
     document.getElementById('sumTotal').textContent = won(total);
 
-    // Sync Call Display, Tracking & Receipt
+    document.getElementById('selectedMgrLabel').textContent = `${m.name} (${m.job})`;
     document.getElementById('startLocDisplay').textContent = startLoc;
     document.getElementById('endLocDisplay').textContent = endLoc;
-    document.getElementById('rRoute').textContent =
-      startLoc.split(' (')[0] + ' → ' + endLoc.split(' (')[0];
+
+    const startShort = startLoc.split(' (')[0].split(' · ')[0];
+    const endShort = endLoc.split(' (')[0].split(' · ')[0];
+    document.getElementById('rRoute').textContent = `${startShort} → ${endShort}`;
+    document.getElementById('rDist').textContent = `${routeDistanceKm.toFixed(1)} km (${durStr})`;
     document.getElementById('rAmb').textContent = `${a.org} (${a.plate})`;
+
     const meetTimeLabel = (serviceType === 'now' && !meetTimeCustom) ? `${meetTime} (도착 맞춤)` : meetTime;
     document.getElementById('meetPlaceDisplay').textContent = meetPlace;
     document.getElementById('meetTimeDisplay').textContent = meetTimeLabel;
     document.getElementById('resvTimeDisplay').textContent = resvTime;
     document.getElementById('resvSummaryBadge').textContent = `${resvDate} · ${carePackage === 'care_only' ? meetTime : resvTime}`;
     document.getElementById('rServiceType').textContent =
-      serviceType === 'now' ? '바로 호출 (실시간)' : `사전 예약 (${resvDate} ${resvTime})`;
+      serviceType === 'now' ? `바로 호출 (${fare.ctx.timeStr})` : `사전 예약 (${resvDate} ${resvTime})`;
     document.getElementById('rMgr').textContent = `${m.name} (${m.job})`;
     document.getElementById('rMeet').textContent = `${meetPlace} · ${meetTime}`;
-    document.getElementById('rAmbCost').textContent = won(a.price);
+
+    // Receipt Fare Rows
+    document.getElementById('rAmbBaseRow').style.display = hasAmb ? 'flex' : 'none';
+    document.getElementById('rAmbBaseLbl').textContent = `${a.type}구급차 기본운임 (10km)`;
+    document.getElementById('rAmbBase').textContent = won(fare.baseFare);
+
+    document.getElementById('rAmbExtraRow').style.display = showExtra ? 'flex' : 'none';
+    document.getElementById('rAmbExtraLbl').textContent = `거리 추가요금 (초과 ${fare.extraKm}km)`;
+    document.getElementById('rAmbExtra').textContent = '+' + won(fare.extraFare);
+
+    document.getElementById('rAmbSurchargeRow').style.display = showSurcharge ? 'flex' : 'none';
+    document.getElementById('rAmbSurchargeLbl').textContent = `${fare.ctx.reasonLabel}`;
+    document.getElementById('rAmbSurcharge').textContent = '+' + won(fare.surchargeFare);
+
+    document.getElementById('rCareCostRow').style.display = hasCare ? 'flex' : 'none';
     document.getElementById('rCareLbl').textContent = `원내 동행 (${careHours}시간)`;
     document.getElementById('rCareCost').textContent = won(careCost);
     document.getElementById('rTotal').textContent = won(total);
+
+    // Sync Partner Mode Preview
+    const pDist = document.getElementById('partnerCallDistBadge');
+    if (pDist) pDist.textContent = `${routeDistanceKm.toFixed(1)} km`;
+    renderPartnerCallBox();
 
     document.getElementById('trackDriverCard').innerHTML = `
       <div style="display:flex; align-items:center; gap:12px;">
         <div class="avatar">${makeKoreanAvatar(a.avatar)}</div>
         <div style="flex:1;">
           <div style="font-size:16px; font-weight:800;">${a.org} · ${a.plate}</div>
-          <div style="font-size:13.5px; color:var(--ink-sub); margin-top:3px;">${a.driver} 기사님 · ★ ${a.rating}</div>
+          <div style="font-size:13.5px; color:var(--ink-sub); margin-top:3px;">${a.driver} 기사님 · ★ ${a.rating} · ${routeDistanceKm.toFixed(1)}km</div>
         </div>
         <button class="btn-silver" style="width:auto; padding:9px 13px; font-size:13px;" onclick="showToast('안심번호로 연결합니다.')">통화</button>
       </div>
@@ -2387,7 +3568,6 @@
     const hasAmb = (pkg === 'both' || pkg === 'amb_only');
     const hasCare = (pkg === 'both' || pkg === 'care_only');
 
-    // Call screen visibility
     document.getElementById('callMapWrap').style.display = hasAmb ? 'block' : 'none';
     document.getElementById('routeCard').style.display = hasAmb ? 'block' : 'none';
     document.getElementById('ambSectionHead').style.display = hasAmb ? 'flex' : 'none';
@@ -2397,15 +3577,9 @@
     document.getElementById('careSectionHead').style.display = hasCare ? 'flex' : 'none';
     document.getElementById('careSectionCard').style.display = hasCare ? 'block' : 'none';
 
-    // Summary rows
-    document.getElementById('sumAmbRow').style.display = hasAmb ? 'flex' : 'none';
-    document.getElementById('sumCareRow').style.display = hasCare ? 'flex' : 'none';
-
-    // Bottom nav visibility
     document.getElementById('userNav').style.display = 'flex';
     document.getElementById('n-managers').style.display = hasCare ? 'flex' : 'none';
 
-    // Tracking screen visibility & step labels
     document.getElementById('trackMapWrap').style.display = hasAmb ? 'block' : 'none';
     document.getElementById('trackDriverCard').style.display = hasAmb ? 'block' : 'none';
     document.getElementById('vitalCard').style.display = hasAmb ? 'block' : 'none';
@@ -2428,14 +3602,13 @@
       document.getElementById('stLbl4').textContent = '완료';
     }
 
-    // Receipt rows visibility
     document.getElementById('rRouteRow').style.display = hasAmb ? 'flex' : 'none';
+    document.getElementById('rDistRow').style.display = hasAmb ? 'flex' : 'none';
     document.getElementById('rAmbRow').style.display = hasAmb ? 'flex' : 'none';
-    document.getElementById('rAmbCostRow').style.display = hasAmb ? 'flex' : 'none';
     document.getElementById('rMgrRow').style.display = hasCare ? 'flex' : 'none';
     document.getElementById('rMeetRow').style.display = hasCare ? 'flex' : 'none';
-    document.getElementById('rCareCostRow').style.display = hasCare ? 'flex' : 'none';
 
+    renderAmbulances();
     updateTotal();
     openTab('call');
   }
@@ -2446,15 +3619,19 @@
     document.getElementById('srv-resv').classList.toggle('active', type === 'resv');
     document.getElementById('resvSetupBox').style.display = type === 'resv' ? 'block' : 'none';
     if (carePackage !== 'care_only') {
-      document.getElementById('callMapWrap').style.height = type === 'resv' ? '160px' : '225px';
+      document.getElementById('callMapWrap').style.height = type === 'resv' ? '155px' : '215px';
     }
+    renderAmbulances();
     updateTotal();
   }
 
   function selectResvDate(btn, label) {
     resvDate = label;
+    const ts = Number(btn.dataset.ts);
+    if (ts) resvDateObj = new Date(ts);
     document.querySelectorAll('.date-pill').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
+    renderAmbulances();
     updateTotal();
   }
 
@@ -2465,47 +3642,54 @@
     selectedBaseRoadAddr = '';
     const titles = {
       start: '출발지 실시간 주소검색',
-      end: '도착지 실시간 주소검색',
+      end: '도착지 · 전원 병원 검색',
       meet: '합류 장소 실시간 주소검색'
     };
     const defaultDetails = {
       start: '정문 앞',
-      end: '본관 외래',
+      end: '응급의료센터 · 외래',
       meet: '본관 1층 로비'
     };
     document.getElementById('addrModalTitle').textContent = titles[activeAddrTarget];
     document.getElementById('addrDetailInput').value = defaultDetails[activeAddrTarget];
     document.getElementById('addrModal').classList.add('show');
 
-    const daumWrap = document.getElementById('daumPostcodeWrap');
+    const kakaoWrap = document.getElementById('kakaoPostcodeWrap');
     const fallbackWrap = document.getElementById('fallbackAddrWrap');
+    const PostcodeCtor = (window.kakao && window.kakao.Postcode) || (window.daum && window.daum.Postcode);
 
-    if (window.daum && window.daum.Postcode) {
-      daumWrap.style.display = 'block';
+    if (PostcodeCtor) {
+      kakaoWrap.style.display = 'block';
       fallbackWrap.style.display = 'none';
-      document.getElementById('addrApiBadge').textContent = '카카오 실시간 주소검색';
-      daumWrap.innerHTML = '';
-      new daum.Postcode({
+      document.getElementById('addrApiBadge').textContent = '카카오 도로명 주소';
+      kakaoWrap.innerHTML = '';
+      new PostcodeCtor({
         oncomplete: function(data) {
-          let addr = data.roadAddress || data.jibunAddress;
-          if (data.buildingName) {
-            addr = `${data.buildingName} (${addr})`;
-          }
-          selectedBaseRoadAddr = addr;
+          let road = data.roadAddress || data.jibunAddress;
+          let displayAddr = data.buildingName ? `${data.buildingName} (${road})` : road;
+          selectedBaseRoadAddr = displayAddr;
           const detail = document.getElementById('addrDetailInput').value.trim();
-          const fullAddr = detail ? `${addr} · ${detail}` : addr;
-          applySelectedAddrValue(fullAddr);
+          const fullAddr = detail ? `${displayAddr} · ${detail}` : displayAddr;
+          const geoHint = `${data.buildingName || ''} ${road} ${data.sigungu || ''} ${data.bname || ''}`;
+          applySelectedAddrValue(fullAddr, geoHint);
         },
         width: '100%',
         height: '100%'
-      }).embed(daumWrap);
+      }).embed(kakaoWrap);
     } else {
-      daumWrap.style.display = 'none';
+      kakaoWrap.style.display = 'none';
       fallbackWrap.style.display = 'block';
       document.getElementById('addrApiBadge').textContent = '주소 검색';
       document.getElementById('addrQuery').value = '';
       renderAddrResults();
     }
+  }
+
+  function selectHospitalPreset(name, road) {
+    const detail = document.getElementById('addrDetailInput').value.trim();
+    const displayAddr = `${name} (${road})`;
+    const fullAddr = detail ? `${displayAddr} · ${detail}` : displayAddr;
+    applySelectedAddrValue(fullAddr, `${name} ${road}`);
   }
 
   function renderAddrResults() {
@@ -2515,44 +3699,47 @@
       : addrDatabase;
     const wrap = document.getElementById('addrResults');
     if (filtered.length === 0) {
-      wrap.innerHTML = `<div class="addr-item" onclick="pickAddress('${q.replace(/'/g, '')}')">
+      wrap.innerHTML = `<div class="addr-item" onclick="pickAddress('${q.replace(/'/g, '')}', '${q.replace(/'/g, '')}')">
         <div class="addr-item-title">"${q}" 직접 선택</div>
         <div class="addr-item-road">입력한 주소로 설정합니다.</div>
       </div>`;
       return;
     }
     wrap.innerHTML = filtered.map(item => `
-      <div class="addr-item" onclick="pickAddress('${item.name}')">
+      <div class="addr-item" onclick="pickAddress('${item.name} (${item.road})', '${item.name} ${item.road}')">
         <div class="addr-item-title">${item.name}</div>
         <div class="addr-item-road">${item.road}</div>
       </div>
     `).join('');
   }
 
-  function applySelectedAddrValue(fullAddr) {
+  function applySelectedAddrValue(fullAddr, geoHint) {
     if (activeAddrTarget === 'start') {
       startLoc = fullAddr;
-      showToast(`출발지: ${startLoc}`);
+      recalculateRouteMetrics(geoHint || fullAddr, null);
+      showToast(`출발지 변경 · 예상 거리 ${routeDistanceKm.toFixed(1)}km`);
     } else if (activeAddrTarget === 'end') {
       endLoc = fullAddr;
       if (!meetPlaceCustom) {
-        const baseHospital = fullAddr.split(' ')[0];
+        const baseHospital = fullAddr.split(' (')[0].split(' · ')[0];
         meetPlace = `${baseHospital} 본관 1층 로비`;
       }
-      showToast(`도착지: ${endLoc}`);
+      recalculateRouteMetrics(null, geoHint || fullAddr);
+      showToast(`도착지 변경 · 예상 거리 ${routeDistanceKm.toFixed(1)}km`);
     } else {
       meetPlace = fullAddr;
       meetPlaceCustom = true;
       showToast(`합류 장소: ${meetPlace}`);
     }
+    renderAmbulances();
     updateTotal();
     closeModal('addrModal');
   }
 
-  function pickAddress(baseName) {
+  function pickAddress(baseName, geoHint) {
     const detail = document.getElementById('addrDetailInput').value.trim();
-    const fullAddr = detail ? `${baseName} ${detail}` : baseName;
-    applySelectedAddrValue(fullAddr);
+    const fullAddr = detail ? `${baseName} · ${detail}` : baseName;
+    applySelectedAddrValue(fullAddr, geoHint || baseName);
   }
 
   function applyCustomAddress() {
@@ -2565,7 +3752,7 @@
       return;
     }
     const fullAddr = base ? (detail ? `${base} · ${detail}` : base) : detail;
-    applySelectedAddrValue(fullAddr);
+    applySelectedAddrValue(fullAddr, base || detail);
   }
 
   // iOS-style 00:00 Wheel Picker
@@ -2647,32 +3834,458 @@
       meetTimeCustom = true;
       showToast(`동행 합류 시각이 ${meetTime}로 설정되었습니다.`);
     }
+    renderAmbulances();
     updateTotal();
     closeModal('timeModal');
   }
 
-  function requestDispatch() {
-    openTab('track');
-    if (serviceType === 'resv') {
-      setStage(1);
-      const t = carePackage === 'care_only' ? meetTime : resvTime;
-      document.getElementById('liveEta').textContent = `예약 확정 · ${resvDate} ${t}`;
-      showToast(`${resvDate} ${t} 사전 예약이 확정되었습니다.`);
-    } else {
-      setStage(2);
-      if (carePackage === 'care_only') {
-        showToast(`${managers[selectedMgrId].name} 동행 매니저 호출이 완료되었습니다.`);
-      } else {
-        showToast(`${ambulances[selectedAmbId].org} 배차가 완료되었습니다.`);
-      }
+  // Realistic Dispatch Lifecycle:
+  // 'pending' (호출/예약 접수·구급차 수락 대기) -> 'accepted' (구급차 수락·출발지 이동 중)
+  // -> 'in_transit' (환자 탑승·이송 출발 -> AiR 바이탈 연동 시작)
+  // -> 'arrived' (병원 도착·인계 완료) -> 'completed' (이송·동행 전체 완료)
+  let dispatchStatus = 'pending';
+
+  let cctvEnabled = true;          // Guardian option: toggle patient cabin CCTV on/off
+  let cctvAngle = 'wide';          // 'wide' (환자실 전경) | 'bed' (침상 상반신)
+  let cctvIrMode = false;          // 저조도/야간 보정 모드
+  let partnerCctvShare = true;     // Ambulance crew privacy curtain toggle during sensitive treatment
+  let liveHrVal = 74;
+  let liveSpo2Val = 98;
+  let liveBpSys = 122;
+  let liveBpDia = 78;
+
+  function getNowTimestampStr() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    const ss = String(d.getSeconds()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`;
+  }
+
+  function buildAmbulanceCctvSvg(angle, isLive) {
+    // Realistic, warm, respectful vector illustration of a patient lying safely on an ambulance stretcher
+    if (angle === 'bed') {
+      return `
+        <svg viewBox="0 0 360 190" width="100%" height="100%" style="display:block;">
+          <defs>
+            <linearGradient id="cabinWallBed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#272D35"/>
+              <stop offset="100%" stop-color="#1B2026"/>
+            </linearGradient>
+            <linearGradient id="blanketGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#3B6E8C"/>
+              <stop offset="55%" stop-color="#4B83A3"/>
+              <stop offset="100%" stop-color="#2E5973"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="190" fill="url(#cabinWallBed)"/>
+          <!-- Cabin interior equipment panel -->
+          <rect x="18" y="24" width="96" height="44" rx="7" fill="#14181D" stroke="#3B434E" stroke-width="1.2"/>
+          <text x="26" y="39" fill="#9CA3AF" font-size="8" font-weight="700">AiR TELEMETRY</text>
+          <path class="${isLive ? 'ecg-wave' : ''}" d="M26 54 L42 54 L47 44 L52 62 L57 48 L62 54 L104 54" stroke="#34D399" stroke-width="1.8" fill="none"/>
+          <!-- Oxygen wall port -->
+          <rect x="292" y="26" width="46" height="54" rx="6" fill="#1E242B" stroke="#3D4652"/>
+          <circle cx="315" cy="46" r="9" fill="#0F172A" stroke="#60A5FA" stroke-width="1.5"/>
+          <text x="307" y="49" fill="#93C5FD" font-size="7" font-weight="800">O2</text>
+
+          <!-- Stretcher Mattress & Pillow -->
+          <rect x="26" y="128" width="308" height="24" rx="8" fill="#D6D3CD"/>
+          <ellipse cx="78" cy="119" rx="34" ry="12" fill="#F5F4F0" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- Lying Patient (Upper body close-up, peaceful resting posture) -->
+          <g class="${isLive ? 'patient-breathe' : ''}">
+            <!-- Head & Hair -->
+            <circle cx="80" cy="107" r="19" fill="#E8C5B0"/>
+            <path d="M61 106 Q62 87 82 88 Q98 89 98 103 Q90 95 76 96 Q66 97 61 106 Z" fill="#6B7280"/>
+            <!-- Calm closed eyes & gentle expression -->
+            <path d="M84 105 Q88 107 92 105" stroke="#5C4438" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M86 115 Q90 117 93 115" stroke="#9A6B5C" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <!-- Nasal cannula / comfort line -->
+            <path d="M94 111 Q112 116 135 113" stroke="rgba(147,197,253,0.65)" stroke-width="1.3" fill="none"/>
+            <!-- Shoulder & Blanket -->
+            <path d="M96 128 Q112 96 168 96 L316 102 Q328 112 324 128 Z" fill="url(#blanketGrad)"/>
+            <path d="M110 99 Q116 114 112 128" stroke="#E2E8F0" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Safety Chest Belt -->
+            <rect x="178" y="96" width="14" height="32" rx="3" fill="#1F2937" opacity="0.85"/>
+          </g>
+
+          <!-- Raised Stretcher Safety Guard Rail -->
+          <path d="M44 134 L44 114 Q44 108 52 108 L296 108 Q304 108 304 114 L304 134" stroke="#9CA3AF" stroke-width="3.5" fill="none"/>
+          <line x1="115" y1="108" x2="115" y2="134" stroke="#9CA3AF" stroke-width="2.5"/>
+          <line x1="185" y1="108" x2="185" y2="134" stroke="#9CA3AF" stroke-width="2.5"/>
+          <line x1="255" y1="108" x2="255" y2="134" stroke="#9CA3AF" stroke-width="2.5"/>
+          <rect x="20" y="148" width="320" height="10" rx="4" fill="#B45309"/>
+        </svg>
+      `;
+    }
+
+    // Wide cabin view ('wide' - 환자실 전경)
+    return `
+      <svg viewBox="0 0 360 190" width="100%" height="100%" style="display:block;">
+        <defs>
+          <linearGradient id="cabinBgWide" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#252B33"/>
+            <stop offset="65%" stop-color="#1E232A"/>
+            <stop offset="100%" stop-color="#14171C"/>
+          </linearGradient>
+          <linearGradient id="wideBlanket" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3B6E8C"/>
+            <stop offset="100%" stop-color="#2B546E"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="190" fill="url(#cabinBgWide)"/>
+        <!-- Ceiling grab rail & LED light bar -->
+        <rect x="70" y="14" width="220" height="6" rx="3" fill="#CBD5E1" opacity="0.85"/>
+        <line x1="60" y1="26" x2="300" y2="26" stroke="#64748B" stroke-width="2.5"/>
+
+        <!-- Rear ambulance window -->
+        <rect x="268" y="34" width="68" height="48" rx="8" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+        <line x1="302" y1="34" x2="302" y2="82" stroke="#475569" stroke-width="1.5"/>
+
+        <!-- Wall Medical Cabinet & AiR Vital Monitor -->
+        <rect x="22" y="34" width="112" height="52" rx="7" fill="#171C22" stroke="#374151" stroke-width="1.2"/>
+        <rect x="30" y="42" width="54" height="34" rx="4" fill="#0B1117" stroke="#334155"/>
+        <path class="${isLive ? 'ecg-wave' : ''}" d="M34 60 L44 60 L48 50 L52 68 L56 54 L60 60 L80 60" stroke="#34D399" stroke-width="1.6" fill="none"/>
+        <text x="34" y="50" fill="#34D399" font-size="6.5" font-weight="800">HR ${liveHrVal}  SpO2 ${liveSpo2Val}%</text>
+        <!-- Oxygen tank -->
+        <rect x="96" y="42" width="24" height="38" rx="8" fill="#0284C7" opacity="0.85"/>
+        <rect x="103" y="37" width="10" height="6" rx="2" fill="#94A3B8"/>
+
+        <!-- EMT Attendant Seat on Right -->
+        <rect x="292" y="96" width="44" height="58" rx="8" fill="#2D333B" stroke="#4B5563"/>
+        <rect x="284" y="132" width="46" height="16" rx="5" fill="#374151"/>
+
+        <!-- Main Stretcher Bed Frame -->
+        <rect x="36" y="136" width="236" height="14" rx="6" fill="#E5E7EB"/>
+        <rect x="32" y="148" width="244" height="8" rx="3" fill="#D97706"/>
+        <!-- Stretcher Legs & Wheels -->
+        <line x1="68" y1="156" x2="58" y2="180" stroke="#9CA3AF" stroke-width="4"/>
+        <line x1="236" y1="156" x2="246" y2="180" stroke="#9CA3AF" stroke-width="4"/>
+        <circle cx="58" cy="182" r="5" fill="#6B7280"/>
+        <circle cx="246" cy="182" r="5" fill="#6B7280"/>
+
+        <!-- Pillow & Lying Patient -->
+        <ellipse cx="68" cy="129" rx="22" ry="8" fill="#F8FAFC"/>
+        <g class="${isLive ? 'patient-breathe' : ''}">
+          <circle cx="70" cy="120" r="13" fill="#E8C5B0"/>
+          <path d="M57 119 Q58 106 71 107 Q83 108 83 117 Q76 111 66 112 Q60 113 57 119 Z" fill="#6B7280"/>
+          <path d="M73 119 Q76 121 79 119" stroke="#5C4438" stroke-width="1.2" fill="none"/>
+          <!-- Blanket covering lying body -->
+          <path d="M82 135 Q94 113 134 113 L256 118 Q265 124 262 135 Z" fill="url(#wideBlanket)"/>
+          <path d="M92 115 Q96 125 94 135" stroke="#F1F5F9" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Restraint strap -->
+          <rect x="148" y="113" width="11" height="22" rx="2" fill="#1F2937" opacity="0.85"/>
+        </g>
+
+        <!-- Raised Side Safety Rail -->
+        <path d="M52 140 L52 124 Q52 120 58 120 L244 120 Q250 120 250 124 L250 140" stroke="#9CA3AF" stroke-width="2.8" fill="none"/>
+        <line x1="105" y1="120" x2="105" y2="140" stroke="#9CA3AF" stroke-width="2"/>
+        <line x1="155" y1="120" x2="155" y2="140" stroke="#9CA3AF" stroke-width="2"/>
+        <line x1="205" y1="120" x2="205" y2="140" stroke="#9CA3AF" stroke-width="2"/>
+      </svg>
+    `;
+  }
+
+  function toggleCctvMonitor(checked) {
+    cctvEnabled = checked;
+    renderVitalCard();
+    showToast(checked ? '환자실 CCTV 실시간 관제를 켰습니다.' : '환자실 CCTV 관제를 껐습니다.');
+  }
+
+  function setCctvAngle(angle) {
+    cctvAngle = angle;
+    renderVitalCard();
+    if (document.getElementById('cctvFullModal').classList.contains('show')) {
+      renderExpandedCctv();
     }
   }
 
-  function setStage(n) {
+  function toggleCctvIr() {
+    cctvIrMode = !cctvIrMode;
+    renderVitalCard();
+    if (document.getElementById('cctvFullModal').classList.contains('show')) {
+      renderExpandedCctv();
+    }
+  }
+
+  function openExpandedCctv() {
+    renderExpandedCctv();
+    document.getElementById('cctvFullModal').classList.add('show');
+  }
+
+  function renderExpandedCctv() {
+    const a = ambulances[selectedAmbId];
+    const isLive = (dispatchStatus === 'in_transit');
+    const angleLabel = cctvAngle === 'wide' ? 'CAM-01 · 환자실 전경' : 'CAM-02 · 침상 상반신';
+    document.getElementById('cctvFullBody').innerHTML = `
+      <div class="cctv-viewport ${cctvIrMode ? 'ir-mode' : ''}" style="margin-top:0;">
+        <div class="cctv-hud-top">
+          <span class="cctv-rec-pill"><span class="rec-dot"></span>${isLive ? 'LIVE · 관제중' : 'REC · 이송기록'}</span>
+          <span class="cctv-ts">${getNowTimestampStr()}</span>
+        </div>
+        ${buildAmbulanceCctvSvg(cctvAngle, isLive)}
+        <div class="cctv-hud-bot">
+          <span class="cctv-cam-label">${a.plate} · ${angleLabel}</span>
+          <span class="cctv-cam-label">심박 ${liveHrVal} · SpO2 ${liveSpo2Val}% · ${liveBpSys}/${liveBpDia}</span>
+        </div>
+      </div>
+      <div class="cctv-controls">
+        <div class="cctv-angle-group">
+          <button type="button" class="cctv-chip-btn ${cctvAngle === 'wide' ? 'active' : ''}" onclick="setCctvAngle('wide')">환자실 전경</button>
+          <button type="button" class="cctv-chip-btn ${cctvAngle === 'bed' ? 'active' : ''}" onclick="setCctvAngle('bed')">침상 클로즈업</button>
+        </div>
+        <button type="button" class="cctv-chip-btn ${cctvIrMode ? 'active' : ''}" onclick="toggleCctvIr()">야간보정</button>
+      </div>
+    `;
+  }
+
+  function togglePartnerCctvShare(checked) {
+    partnerCctvShare = checked;
+    renderVitalCard();
+    showToast(checked ? '보호자 환자실 CCTV 관제 송출을 허용했습니다.' : '처치 중 프라이버시 보호(CCTV 일시 가림)가 적용되었습니다.');
+  }
+
+  function renderVitalCard() {
+    const card = document.getElementById('vitalCard');
+    if (!card) return;
+    if (carePackage === 'care_only') {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'block';
+
+    if (dispatchStatus === 'pending' || dispatchStatus === 'accepted') {
+      const isPending = (dispatchStatus === 'pending');
+      const titleTxt = isPending
+        ? (serviceType === 'resv' ? '예약 접수 완료 · 구급차 수락 대기 중' : '호출 접수 완료 · 구급차 수락 대기 중')
+        : '구급차 배차 수락 · 출발지로 이동 중';
+      const descTxt = isPending
+        ? '구급차 파트너가 호출을 수락하고, 현장 도착 후 환자가 탑승하여 이송 출발을 누르면 심박수·산소포화도·혈압과 환자실 CCTV 관제가 활성화됩니다.'
+        : '구급차가 출발지로 이동 중입니다. 환자 탑승 및 이송 출발 버튼을 누르면 생체신호와 환자실 CCTV 관제 옵션이 열립니다.';
+
+      card.innerHTML = `
+        <div class="vital-head">
+          <div style="font-size:15px; font-weight:800;">환자 상태 · CCTV 관제 (대기)</div>
+          <span class="vital-badge wait">환자 탑승 전</span>
+        </div>
+        <div class="vital-standby-box">
+          <div class="vital-standby-title">${titleTxt}</div>
+          <div class="vital-standby-desc">${descTxt}</div>
+          <button type="button" class="btn-silver" style="margin-top:11px; padding:9px 12px; font-size:12.5px; border-color:var(--gold-muted); color:var(--gold-dark);" onclick="setMode('amb')">
+            구급차 파트너 화면에서 수락·탑승 진행하기 →
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    // Active vitals & CCTV option after patient boards and departs ('in_transit', 'arrived', 'completed')
+    const a = ambulances[selectedAmbId];
+    const isLive = (dispatchStatus === 'in_transit');
+    const badgeClass = isLive ? 'live' : 'done';
+    const badgeLabel = isLive ? '● 탑승·실시간 연동 중' : (dispatchStatus === 'arrived' ? '병원 인계 완료' : '이송 기록 보관');
+    const angleLabel = cctvAngle === 'wide' ? 'CAM-01 · 환자실 전경' : 'CAM-02 · 침상 클로즈업';
+
+    let cctvBodyHtml = '';
+    if (!cctvEnabled) {
+      cctvBodyHtml = `
+        <div class="cctv-off-box">
+          환자실 CCTV 관제 옵션이 꺼져 있습니다.<br>
+          상단 스위치를 켜면 구급차 내 침상에 누워계신 환자 모습을 실시간으로 확인할 수 있습니다.
+        </div>
+      `;
+    } else if (!partnerCctvShare && isLive) {
+      cctvBodyHtml = `
+        <div class="cctv-off-box" style="border-color:var(--amber); background:var(--amber-soft); color:var(--amber);">
+          <b>응급처치 중 프라이버시 보호 가림 상태</b><br>
+          현장 응급구조사가 처치 중 일시 가림을 활성화했습니다. 생체신호(심박·SpO2·혈압)는 정상 수신 중입니다.
+        </div>
+      `;
+    } else {
+      cctvBodyHtml = `
+        <div class="cctv-viewport ${cctvIrMode ? 'ir-mode' : ''}">
+          <div class="cctv-hud-top">
+            <span class="cctv-rec-pill"><span class="rec-dot"></span>${isLive ? 'LIVE · 암호화 관제' : '이송 영상 기록'}</span>
+            <span class="cctv-ts" id="cctvLiveClock">${getNowTimestampStr()}</span>
+          </div>
+          ${buildAmbulanceCctvSvg(cctvAngle, isLive)}
+          <div class="cctv-hud-bot">
+            <span class="cctv-cam-label">${a.plate} · ${angleLabel}</span>
+            <button type="button" class="cctv-zoom-btn" onclick="openExpandedCctv()">확대 보기</button>
+          </div>
+        </div>
+        <div class="cctv-controls">
+          <div class="cctv-angle-group">
+            <button type="button" class="cctv-chip-btn ${cctvAngle === 'wide' ? 'active' : ''}" onclick="setCctvAngle('wide')">환자실 전경</button>
+            <button type="button" class="cctv-chip-btn ${cctvAngle === 'bed' ? 'active' : ''}" onclick="setCctvAngle('bed')">침상 클로즈업</button>
+          </div>
+          <button type="button" class="cctv-chip-btn ${cctvIrMode ? 'active' : ''}" onclick="toggleCctvIr()">야간보정</button>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="vital-head">
+        <div style="font-size:15px; font-weight:800;">환자 상태 (AiR 생체신호)</div>
+        <span class="vital-badge ${badgeClass}">${badgeLabel}</span>
+      </div>
+      <div class="vitals">
+        <div class="v-box">
+          <div class="v-lbl">심박수</div>
+          <div class="v-val" id="vHrVal">${liveHrVal} <span style="font-size:11px; font-weight:700; color:var(--ink-sub);">bpm</span></div>
+        </div>
+        <div class="v-box">
+          <div class="v-lbl">산소포화도</div>
+          <div class="v-val" id="vSpo2Val">${liveSpo2Val}%</div>
+        </div>
+        <div class="v-box">
+          <div class="v-lbl">혈압</div>
+          <div class="v-val" id="vBpVal" style="font-size:16.5px;">${liveBpSys}/${liveBpDia}</div>
+        </div>
+      </div>
+
+      <div class="cctv-panel">
+        <div class="cctv-opt-row">
+          <div>
+            <div class="cctv-opt-title">📹 환자실 CCTV 관제 <span style="font-size:10.5px; font-weight:800; color:var(--gold-dark); background:var(--gold-soft); padding:2px 6px; border-radius:6px;">옵션</span></div>
+            <div class="cctv-opt-sub">침상 안정 상태 실시간 확인 (종단간 암호화)</div>
+          </div>
+          <label class="switch-toggle" title="환자실 CCTV 관제 켜기/끄기">
+            <input type="checkbox" ${cctvEnabled ? 'checked' : ''} onchange="toggleCctvMonitor(this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        ${cctvBodyHtml}
+      </div>
+    `;
+  }
+
+  function renderPartnerCallBox() {
+    const box = document.getElementById('ambCallBox');
+    const dot = document.getElementById('ambNotifDot');
+    if (!box) return;
+
+    const a = ambulances[selectedAmbId];
+    const fare = calcAmbulanceFare(a.type, routeDistanceKm);
+    const startShort = startLoc.split(' (')[0].split(' · ')[0];
+    const endShort = endLoc.split(' (')[0].split(' · ')[0];
+    const callTypeTag = serviceType === 'resv'
+      ? `<span style="display:inline-block; font-size:11.5px; font-weight:800; color:var(--gold-dark); background:var(--gold-soft); padding:3px 8px; border-radius:7px; margin-bottom:6px;">사전 예약 · ${resvDate} ${resvTime}</span>`
+      : `<span style="display:inline-block; font-size:11.5px; font-weight:800; color:var(--red); background:var(--red-soft); padding:3px 8px; border-radius:7px; margin-bottom:6px;">실시간 바로 호출</span>`;
+
+    if (dot) {
+      dot.style.display = (dispatchStatus === 'pending' || dispatchStatus === 'accepted') ? 'inline-block' : 'none';
+    }
+
+    if (dispatchStatus === 'pending') {
+      box.innerHTML = `
+        ${callTypeTag}
+        <div style="font-size:17px; font-weight:800;" id="partnerCallRoute">${startShort} → ${endShort}</div>
+        <div style="font-size:13.5px; color:var(--ink-sub); margin:8px 0 14px; line-height:1.6;" id="partnerCallMeta">
+          ${a.type}구급차 · 예상 거리 ${routeDistanceKm.toFixed(1)}km · 법정운임 ${won(fare.totalFare)}<br>
+          (${fare.ctx.reasonLabel}) · 도착 시 동행 매니저 인계 예정
+        </div>
+        <button class="btn-gold" onclick="acceptAmbCall()">${serviceType === 'resv' ? '예약 호출 수락하기' : '호출 수락하기'}</button>
+      `;
+    } else if (dispatchStatus === 'accepted') {
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:13px; font-weight:800; color:var(--green);">1단계 · 배차 수락 완료</span>
+          <span style="font-size:11.5px; font-weight:700; color:var(--ink-sub);">환자 탑승 대기</span>
+        </div>
+        <div style="font-size:16.5px; font-weight:800;">${startShort} → ${endShort}</div>
+        <div style="font-size:13.5px; color:var(--ink-sub); margin:6px 0 14px; line-height:1.55;">
+          출발지(${startShort})로 이동 중입니다.<br>
+          현장 도착 후 <b>환자를 태우고 아래 출발 버튼</b>을 누르면 보호자 앱에 심박·SpO2·혈압 및 환자실 CCTV 관제가 연동됩니다.
+        </div>
+        <button class="btn-gold" onclick="startPatientTransport()">환자 탑승 · 이송 출발</button>
+        <button class="btn-silver" style="margin-top:8px;" onclick="setMode('user'); openTab('track');">보호자 화면 확인</button>
+      `;
+    } else if (dispatchStatus === 'in_transit') {
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:13px; font-weight:800; color:var(--gold-dark);">2단계 · 환자 탑승 및 이송 중</span>
+          <span style="font-size:11.5px; font-weight:800; color:var(--green);">● 바이탈 · CCTV 연동 중</span>
+        </div>
+        <div style="font-size:16.5px; font-weight:800;">${startShort} → ${endShort} (${routeDistanceKm.toFixed(1)}km)</div>
+        <div style="font-size:13px; color:var(--ink-sub); margin:6px 0 10px; line-height:1.55;">
+          생체신호(심박 ${liveHrVal} · SpO2 ${liveSpo2Val}% · 혈압 ${liveBpSys}/${liveBpDia})가 보호자 앱에 실시간 전송 중입니다.
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-soft); border:1px solid var(--silver-200); border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--ink);">환자실 CCTV 보호자 관제 송출</div>
+            <div style="font-size:11px; color:var(--ink-sub);">처치 시 스위치를 끄면 프라이버시 가림 처리</div>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" ${partnerCctvShare ? 'checked' : ''} onchange="togglePartnerCctvShare(this.checked)">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <button class="btn-gold" onclick="arriveHospitalHandover()">병원 도착 · 인계 완료</button>
+        <button class="btn-silver" style="margin-top:8px;" onclick="setMode('user'); openTab('track');">보호자 화면에서 관제 확인</button>
+      `;
+    } else if (dispatchStatus === 'arrived') {
+      box.innerHTML = `
+        <div style="font-size:14px; font-weight:800; color:var(--green); margin-bottom:4px;">3단계 · 병원 도착 및 인계 완료</div>
+        <div style="font-size:16.5px; font-weight:800;">${endShort} 도착 완료</div>
+        <div style="font-size:13px; color:var(--ink-sub); margin:6px 0 14px; line-height:1.55;">
+          동행 매니저 및 의료진에게 환자 인계가 완료되었습니다.
+        </div>
+        <button class="btn-gold" onclick="finishTransportAll()">이송 최종 완료 (정산 확정)</button>
+        <button class="btn-silver" style="margin-top:8px;" onclick="setMode('user'); openTab('track');">보호자 화면 확인</button>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="font-size:15px; font-weight:800; color:var(--green); margin-bottom:4px;">이송 및 법정운임 정산 완료</div>
+        <div style="font-size:13.5px; color:var(--ink-sub); margin:6px 0 14px; line-height:1.55;">
+          ${startShort} → ${endShort} (${routeDistanceKm.toFixed(1)}km) 이송이 정상 완료되었습니다.
+        </div>
+        <button class="btn-silver" onclick="resetDispatchCycle()">새 호출 대기 상태로 전환</button>
+      `;
+    }
+  }
+
+  function requestDispatch() {
+    dispatchStatus = 'pending';
+    openTab('track');
+    setStage(1, true);
+    if (serviceType === 'resv') {
+      const t = carePackage === 'care_only' ? meetTime : resvTime;
+      document.getElementById('liveEta').textContent = `예약 접수 · ${resvDate} ${t} (수락 대기)`;
+      showToast(`${resvDate} ${t} 사전 예약이 접수되었습니다.`);
+    } else {
+      if (carePackage === 'care_only') {
+        showToast(`${managers[selectedMgrId].name} 동행 매니저 호출이 접수되었습니다.`);
+      } else {
+        document.getElementById('liveEta').textContent = '구급차 배차 수락 대기 중';
+        showToast(`${ambulances[selectedAmbId].org}에 호출을 요청했습니다.`);
+      }
+    }
+    renderPartnerCallBox();
+  }
+
+  function setStage(n, keepStatus = false) {
+    if (!keepStatus) {
+      if (n === 1) dispatchStatus = 'accepted';
+      else if (n === 2) dispatchStatus = 'in_transit';
+      else if (n === 3) dispatchStatus = 'arrived';
+      else if (n === 4) dispatchStatus = 'completed';
+    }
+
+    let stage1Txt = carePackage === 'care_only' ? '매니저 배정 완료' : '출발지 이동 중 · 4분';
+    if (dispatchStatus === 'pending' && carePackage !== 'care_only') {
+      stage1Txt = serviceType === 'resv'
+        ? `예약 접수 · ${resvDate} ${resvTime} (수락 대기)`
+        : '호출 접수 · 구급차 수락 대기 중';
+    }
+
     const pos = {
-      1: { x: 95, y: 140, txt: carePackage === 'care_only' ? '매니저 배정 완료' : '출발지 이동 중 · 4분' },
-      2: { x: 185, y: 102, txt: carePackage === 'care_only' ? `${meetPlace} 이동 중` : '병원 이송 중 · 6분' },
-      3: { x: 295, y: 72, txt: carePackage === 'amb_only' ? '병원 이송 중 · 3분' : '병원 도착 · 원내 동행 중' },
+      1: { x: 75, y: 150, txt: stage1Txt },
+      2: { x: 185, y: 102, txt: carePackage === 'care_only' ? `${meetPlace} 이동 중` : `환자 탑승 · 병원 이송 중 (${formatDuration(routeDurationMin)})` },
+      3: { x: 295, y: 72, txt: carePackage === 'amb_only' ? '병원 도착 · 인계 중' : '병원 도착 · 원내 동행 중' },
       4: { x: 325, y: 65, txt: '이용 완료' }
     }[n];
     document.getElementById('liveCar').setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
@@ -2683,6 +4296,8 @@
       if (i < n) el.classList.add('done');
       else if (i === n) el.classList.add('active');
     }
+    renderVitalCard();
+    renderPartnerCallBox();
   }
 
   function openTab(name, isBack = false) {
@@ -2736,12 +4351,33 @@
   }
 
   function acceptAmbCall() {
-    document.getElementById('ambCallBox').innerHTML = `
-      <div style="font-size:17px; font-weight:800; color:var(--green);">배차 수락 완료</div>
-      <div style="font-size:14px; color:var(--ink-sub); margin:6px 0 12px;">야탑동 자택으로 출동을 시작합니다.</div>
-      <button class="btn-silver" onclick="setMode('user'); openTab('track');">보호자 화면 확인</button>
-    `;
-    showToast('호출을 수락했습니다.');
+    dispatchStatus = 'accepted';
+    setStage(1, true);
+    showToast('호출을 수락했습니다. 출발지로 이동을 시작합니다.');
+  }
+
+  function startPatientTransport() {
+    dispatchStatus = 'in_transit';
+    setStage(2, true);
+    showToast('환자 탑승 확인 · 이송 출발 및 AiR 바이탈 연동이 시작됩니다.');
+  }
+
+  function arriveHospitalHandover() {
+    dispatchStatus = 'arrived';
+    setStage(3, true);
+    showToast('병원 도착 및 인계가 완료되었습니다.');
+  }
+
+  function finishTransportAll() {
+    dispatchStatus = 'completed';
+    setStage(4, true);
+    showToast('이송 및 정산이 최종 완료되었습니다.');
+  }
+
+  function resetDispatchCycle() {
+    dispatchStatus = 'pending';
+    setStage(1, true);
+    showToast('새 호출 대기 상태로 초기화되었습니다.');
   }
 
   function openGovCare() {
@@ -2757,22 +4393,40 @@
   }
 
   // Init
+  initResvDates();
   initWheelPicker();
   renderAmbulances();
   renderManagers();
   updateTotal();
+  renderVitalCard();
+  renderPartnerCallBox();
 
-  // Splash animation -> User Notice Popup
+  // Live telemetry & CCTV clock update every 1s when patient is in transit
+  setInterval(() => {
+    if (dispatchStatus === 'in_transit') {
+      const clockEl = document.getElementById('cctvLiveClock');
+      if (clockEl) clockEl.textContent = getNowTimestampStr();
+      if (Math.random() < 0.35) {
+        liveHrVal = 73 + Math.floor(Math.random() * 4); // 73~76 bpm natural fluctuation
+        const hrEl = document.getElementById('vHrVal');
+        if (hrEl) hrEl.innerHTML = `${liveHrVal} <span style="font-size:11px; font-weight:700; color:var(--ink-sub);">bpm</span>`;
+      }
+    }
+  }, 1000);
+
+  // Refresh fare clock every 30s when in 'now' mode
+  setInterval(() => {
+    if (serviceType === 'now') {
+      renderAmbulances();
+      updateTotal();
+    }
+  }, 30000);
+
+  // Splash animation -> Terms Agreement Screen
   window.addEventListener('load', () => {
     setTimeout(() => {
       document.getElementById('splash').classList.add('hide');
-      setTimeout(() => {
-        if (!userNoticeShown) {
-          userNoticeShown = true;
-          document.getElementById('userNoticeModal').classList.add('show');
-        }
-      }, 450);
-    }, 1700);
+    }, 1500);
   });
 </script>
 </body>
